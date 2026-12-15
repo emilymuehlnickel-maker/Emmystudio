@@ -1,0 +1,3049 @@
+Emmy🌟
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="Emmy Studio" />
+  <title>Emmy Creator Studio · Emmy🌟</title>
+
+  <!-- Google Fonts: Playfair Display & Plus Jakarta Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', '-apple-system', 'BlinkMacSystemFont', 'sans-serif'],
+            serif: ['"Playfair Display"', 'Georgia', 'serif'],
+          },
+          colors: {
+            blush: {
+              50: '#FFF8FA',
+              100: '#FCE7F3',
+              200: '#FBCFE8',
+              300: '#F9A8D4',
+              400: '#F472B6',
+              500: '#EC4899',
+              600: '#E11D74',
+              700: '#BE185D',
+            },
+            ink: '#1F1926',
+          },
+          boxShadow: {
+            soft: '0 10px 30px -10px rgba(225, 29, 116, 0.10)',
+            card: '0 4px 20px -2px rgba(31, 25, 38, 0.04)',
+            float: '0 14px 35px -5px rgba(225, 29, 116, 0.28)',
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    :root {
+      --bg-main: #FFF8FA;
+      --bg-card: #FFFFFF;
+      --accent-primary: #E11D74;
+      --accent-secondary: #BE185D;
+      --accent-soft: #FCE7F3;
+      --accent-border: #FBCFE8;
+      --text-main: #1F1926;
+    }
+
+    /* Theme Variations */
+    body.theme-peach {
+      --bg-main: #FFF9F6;
+      --accent-primary: #E04F5F;
+      --accent-secondary: #B83344;
+      --accent-soft: #FDECE8;
+      --accent-border: #FBD5CC;
+    }
+
+    body.theme-lavender {
+      --bg-main: #FAF8FF;
+      --accent-primary: #9333EA;
+      --accent-secondary: #7E22CE;
+      --accent-soft: #F3E8FF;
+      --accent-border: #E9D5FF;
+    }
+
+    * {
+      -webkit-tap-highlight-color: transparent;
+      box-sizing: border-box;
+    }
+
+    body {
+      background-color: var(--bg-main);
+      color: var(--text-main);
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      overflow-x: hidden;
+      padding-bottom: env(safe-area-inset-bottom, 0px);
+    }
+
+    .font-editorial {
+      font-family: 'Playfair Display', Georgia, serif;
+    }
+
+    .accent-bg {
+      background-color: var(--accent-primary);
+    }
+    .accent-bg-hover:hover {
+      background-color: var(--accent-secondary);
+    }
+    .accent-soft-bg {
+      background-color: var(--accent-soft);
+    }
+    .accent-text {
+      color: var(--accent-primary);
+    }
+    .accent-border {
+      border-color: var(--accent-border);
+    }
+
+    /* Smooth Custom Scrollbar */
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: transparent;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #FBCFE8;
+      border-radius: 999px;
+    }
+
+    /* Card & Micro Animations */
+    .studio-card {
+      background: var(--bg-card);
+      border-radius: 20px;
+      border: 1px solid var(--accent-border);
+      box-shadow: 0 4px 20px -2px rgba(31, 25, 38, 0.04);
+      transition: transform 0.22s ease, box-shadow 0.22s ease;
+    }
+
+    .studio-card-hover:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 12px 28px -6px rgba(225, 29, 116, 0.12);
+    }
+
+    @keyframes fadeSlideUp {
+      from {
+        opacity: 0;
+        transform: translateY(10px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .animate-view {
+      animation: fadeSlideUp 0.28s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+
+    /* Hide scrollbar for horizontal pill filters on mobile */
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+
+    /* iOS Safe Area Spacing */
+    .pb-mobile-nav {
+      padding-bottom: calc(5.5rem + env(safe-area-inset-bottom, 0px));
+    }
+    .bottom-nav-safe {
+      padding-bottom: calc(0.55rem + env(safe-area-inset-bottom, 0px));
+    }
+  </style>
+</head>
+<body class="min-h-screen antialiased selection:bg-pink-200 selection:text-pink-900">
+
+  <!-- ==================== LOCK SCREEN (OPTIONAL PIN) ==================== -->
+  <div id="lockScreen" class="fixed inset-0 z-[100] hidden flex-col items-center justify-center p-6 bg-gradient-to-br from-[#FFF8FA] via-[#FCE7F3] to-[#FBCFE8]">
+    <div class="w-full max-w-sm bg-white/95 backdrop-blur-md rounded-[28px] p-8 shadow-soft border border-pink-200 text-center">
+      <div class="w-16 h-16 mx-auto mb-4 rounded-2xl accent-soft-bg flex items-center justify-center text-3xl shadow-inner">
+        🌟
+      </div>
+      <h1 class="font-editorial text-2xl font-bold text-ink">Emmy Creator Studio</h1>
+      <p class="text-xs text-gray-500 mt-1 mb-6">Privater Bereich · Bitte Studio-PIN eingeben</p>
+
+      <!-- PIN Dots -->
+      <div id="pinDots" class="flex justify-center gap-3 mb-4">
+        <span class="w-3.5 h-3.5 rounded-full border-2 border-pink-300 transition-all"></span>
+        <span class="w-3.5 h-3.5 rounded-full border-2 border-pink-300 transition-all"></span>
+        <span class="w-3.5 h-3.5 rounded-full border-2 border-pink-300 transition-all"></span>
+        <span class="w-3.5 h-3.5 rounded-full border-2 border-pink-300 transition-all"></span>
+      </div>
+      <p id="pinError" class="text-xs text-rose-600 font-medium h-4 mb-3"></p>
+
+      <!-- Keypad -->
+      <div class="grid grid-cols-3 gap-3 max-w-[240px] mx-auto">
+        <button type="button" onclick="enterPinDigit('1')" class="h-14 rounded-2xl bg-pink-50/70 hover:bg-pink-100 active:scale-95 font-semibold text-lg transition">1</button>
+        <button type="button" onclick="enterPinDigit('2')" class="h-14 rounded-2xl bg-pink-50/70 hover:bg-pink-100 active:scale-95 font-semibold text-lg transition">2</button>
+        <button type="button" onclick="enterPinDigit('3')" class="h-14 rounded-2xl bg-pink-50/70 hover:bg-pink-100 active:scale-95 font-semibold text-lg transition">3</button>
+        <button type="button" onclick="enterPinDigit('4')" class="h-14 rounded-2xl bg-pink-50/70 hover:bg-pink-100 active:scale-95 font-semibold text-lg transition">4</button>
+        <button type="button" onclick="enterPinDigit('5')" class="h-14 rounded-2xl bg-pink-50/70 hover:bg-pink-100 active:scale-95 font-semibold text-lg transition">5</button>
+        <button type="button" onclick="enterPinDigit('6')" class="h-14 rounded-2xl bg-pink-50/70 hover:bg-pink-100 active:scale-95 font-semibold text-lg transition">6</button>
+        <button type="button" onclick="enterPinDigit('7')" class="h-14 rounded-2xl bg-pink-50/70 hover:bg-pink-100 active:scale-95 font-semibold text-lg transition">7</button>
+        <button type="button" onclick="enterPinDigit('8')" class="h-14 rounded-2xl bg-pink-50/70 hover:bg-pink-100 active:scale-95 font-semibold text-lg transition">8</button>
+        <button type="button" onclick="enterPinDigit('9')" class="h-14 rounded-2xl bg-pink-50/70 hover:bg-pink-100 active:scale-95 font-semibold text-lg transition">9</button>
+        <button type="button" onclick="clearPinInput()" class="h-14 rounded-2xl text-xs font-medium text-gray-500 hover:bg-gray-100 active:scale-95 transition">Löschen</button>
+        <button type="button" onclick="enterPinDigit('0')" class="h-14 rounded-2xl bg-pink-50/70 hover:bg-pink-100 active:scale-95 font-semibold text-lg transition">0</button>
+        <button type="button" onclick="backspacePin()" class="h-14 rounded-2xl flex items-center justify-center text-gray-600 hover:bg-gray-100 active:scale-95 transition">
+          <i data-lucide="delete" class="w-5 h-5"></i>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== TOAST NOTIFICATION CONTAINER ==================== -->
+  <div id="toastContainer" class="fixed top-4 right-4 left-4 md:left-auto md:w-96 z-[90] flex flex-col gap-2 pointer-events-none"></div>
+
+  <!-- ==================== MAIN APP LAYOUT ==================== -->
+  <div class="flex min-h-screen">
+
+    <!-- DESKTOP SIDEBAR -->
+    <aside class="hidden lg:flex lg:flex-col lg:w-72 lg:fixed lg:inset-y-0 bg-white border-r accent-border px-5 py-6 z-30">
+      <!-- Brand -->
+      <div class="flex items-center gap-3 px-2 mb-6">
+        <div class="w-11 h-11 rounded-2xl accent-bg text-white flex items-center justify-center text-xl shadow-soft">
+          ✨
+        </div>
+        <div>
+          <span class="font-editorial font-bold text-lg tracking-tight block leading-tight">Emmy Studio</span>
+          <span id="sidebarChannelName" class="text-xs font-semibold accent-text">Emmy🌟</span>
+        </div>
+      </div>
+
+      <!-- Primary Upload CTA -->
+      <button onclick="openUploadModal()" class="w-full py-3.5 px-4 mb-6 rounded-2xl accent-bg accent-bg-hover text-white font-semibold text-sm flex items-center justify-center gap-2 shadow-soft active:scale-[0.98] transition">
+        <i data-lucide="plus-circle" class="w-5 h-5"></i>
+        <span>Neues Video hochladen</span>
+      </button>
+
+      <!-- Navigation Links -->
+      <nav class="flex-1 space-y-1.5" id="desktopNav">
+        <button data-tab="dashboard" onclick="switchTab('dashboard')" class="nav-btn w-full flex items-center gap-3 px-4 py-3 rounded-2xl text-sm font-semibold transition">
+          <i data-lucide="layout-dashboard" class="w-5 h-5"></i>
+          <span>Dashboard</span>
+        </button>
+        <button data-tab="videos" onclick="switchTab('videos')" class="nav-btn w-full flex items-center gap-3 px-4 py-3 rounded-2xl text-sm font-semibold transition">
+          <i data-lucide="video" class="w-5 h-5"></i>
+          <span>Meine Videos</span>
+          <span id="navVideoCount" class="ml-auto text-xs px-2 py-0.5 rounded-full accent-soft-bg accent-text font-bold">0</span>
+        </button>
+        <button data-tab="community" onclick="switchTab('community')" class="nav-btn w-full flex items-center gap-3 px-4 py-3 rounded-2xl text-sm font-semibold transition">
+          <i data-lucide="message-circle-heart" class="w-5 h-5"></i>
+          <span>Community</span>
+          <span id="navCommentCount" class="ml-auto text-xs px-2 py-0.5 rounded-full accent-soft-bg accent-text font-bold">0</span>
+        </button>
+        <button data-tab="wishes" onclick="switchTab('wishes')" class="nav-btn w-full flex items-center gap-3 px-4 py-3 rounded-2xl text-sm font-semibold transition">
+          <i data-lucide="sparkles" class="w-5 h-5"></i>
+          <span>Video-Wünsche & Ideen</span>
+          <span id="navWishCount" class="ml-auto text-xs px-2 py-0.5 rounded-full accent-soft-bg accent-text font-bold">0</span>
+        </button>
+        <button data-tab="analytics" onclick="switchTab('analytics')" class="nav-btn w-full flex items-center gap-3 px-4 py-3 rounded-2xl text-sm font-semibold transition">
+          <i data-lucide="bar-chart-3" class="w-5 h-5"></i>
+          <span>Statistiken</span>
+        </button>
+        <button data-tab="studio" onclick="switchTab('studio')" class="nav-btn w-full flex items-center gap-3 px-4 py-3 rounded-2xl text-sm font-semibold transition">
+          <i data-lucide="award" class="w-5 h-5"></i>
+          <span>Meilensteine & Kanal</span>
+        </button>
+      </nav>
+
+      <!-- Storage & Privacy Card in Sidebar -->
+      <div class="mt-6 p-4 rounded-2xl accent-soft-bg/70 border accent-border text-xs space-y-2">
+        <div class="flex items-center justify-between font-semibold text-ink">
+          <span class="flex items-center gap-1.5">
+            <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
+            IndexedDB Aktiv
+          </span>
+          <span id="sidebarStorageText" class="text-[11px] text-gray-600">Berechne...</span>
+        </div>
+        <div class="w-full h-1.5 bg-white rounded-full overflow-hidden">
+          <div id="sidebarStorageBar" class="h-full accent-bg rounded-full transition-all duration-500" style="width: 5%"></div>
+        </div>
+        <p class="text-[11px] text-gray-500 leading-relaxed">
+          100 % privat & lokal auf deinem Gerät. Keine Veröffentlichung im Internet.
+        </p>
+      </div>
+    </aside>
+
+    <!-- MAIN CONTENT WRAPPER -->
+    <div class="flex-1 lg:pl-72 flex flex-col min-w-0">
+
+      <!-- TOP HEADER -->
+      <header class="sticky top-0 z-20 bg-white/85 backdrop-blur-md border-b accent-border px-4 sm:px-6 lg:px-8 py-3.5">
+        <div class="max-w-6xl mx-auto flex items-center justify-between gap-3">
+          <!-- Mobile Brand -->
+          <div class="flex items-center gap-2.5 lg:hidden">
+            <div class="w-9 h-9 rounded-xl accent-bg text-white flex items-center justify-center text-base shadow-sm">
+              ✨
+            </div>
+            <div>
+              <h1 class="font-editorial font-bold text-base leading-none text-ink">Emmy Creator Studio</h1>
+              <span id="mobileChannelName" class="text-[11px] font-semibold accent-text">Emmy🌟 · Privates Studio</span>
+            </div>
+          </div>
+
+          <!-- Desktop Privacy & Status Pill -->
+          <div class="hidden lg:flex items-center gap-2 text-xs text-gray-600 bg-pink-50/80 border accent-border px-3.5 py-1.5 rounded-full">
+            <i data-lucide="shield-check" class="w-4 h-4 accent-text"></i>
+            <span>Privates Simulations-Studio · Alle Videos & Daten bleiben lokal auf deinem Gerät</span>
+          </div>
+
+          <!-- Header Actions -->
+          <div class="flex items-center gap-2">
+            <!-- Saved Indicator Badge -->
+            <div id="saveStatusBadge" class="hidden sm:flex items-center gap-1.5 text-xs font-medium text-emerald-700 bg-emerald-50 border border-emerald-200 px-3 py-1.5 rounded-full">
+              <i data-lucide="check-circle-2" class="w-3.5 h-3.5"></i>
+              <span>Lokal gespeichert</span>
+            </div>
+
+            <!-- Lock Button (shown if PIN enabled) -->
+            <button id="headerLockBtn" onclick="lockStudio()" title="Studio sperren" class="hidden p-2.5 rounded-xl border accent-border bg-white hover:bg-pink-50 text-gray-700 transition">
+              <i data-lucide="lock" class="w-4 h-4"></i>
+            </button>
+
+            <!-- Mobile Settings / Milestones Shortcut -->
+            <button onclick="switchTab('studio')" title="Kanal & Speicher" class="lg:hidden p-2.5 rounded-xl border accent-border bg-white hover:bg-pink-50 text-gray-700 transition">
+              <i data-lucide="sparkles" class="w-4 h-4 accent-text"></i>
+            </button>
+
+            <!-- Upload Button (Header) -->
+            <button onclick="openUploadModal()" class="py-2 px-3.5 sm:px-4 rounded-xl accent-bg accent-bg-hover text-white text-xs sm:text-sm font-semibold flex items-center gap-1.5 shadow-sm active:scale-95 transition">
+              <i data-lucide="upload" class="w-4 h-4"></i>
+              <span>Upload</span>
+            </button>
+          </div>
+        </div>
+      </header>
+
+      <!-- PRIVACY NOTICE BANNER (MOBILE COMPACT) -->
+      <div class="lg:hidden bg-pink-50/90 border-b accent-border px-4 py-1.5 text-center text-[11px] text-gray-600 flex items-center justify-center gap-1.5">
+        <i data-lucide="lock" class="w-3 h-3 accent-text shrink-0"></i>
+        <span>100 % privat auf deinem iPhone · Fiktive Community & Statistiken</span>
+      </div>
+
+      <!-- ==================== DYNAMIC TAB VIEWS ==================== -->
+      <main class="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 pb-mobile-nav lg:pb-12">
+
+        <!-- 1. DASHBOARD VIEW -->
+        <section id="view-dashboard" class="tab-view animate-view space-y-6">
+          <!-- Hero Welcome Banner -->
+          <div class="studio-card p-6 sm:p-8 bg-gradient-to-r from-white via-[#FFF5F9] to-[#FCE7F3]/70 relative overflow-hidden">
+            <div class="relative z-10 flex flex-col md:flex-row md:items-center md:justify-between gap-5">
+              <div>
+                <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/90 border accent-border text-xs font-semibold accent-text mb-3">
+                  <span>✨ Creator Dashboard</span>
+                  <span>·</span>
+                  <span id="dashboardDateLabel">Heute</span>
+                </div>
+                <h2 id="welcomeHeading" class="font-editorial text-2xl sm:text-3xl font-bold text-ink">
+                  Willkommen zurück, Emmy🌟
+                </h2>
+                <p id="channelBioDisplay" class="text-sm text-gray-600 mt-1.5 max-w-xl">
+                  Beauty, GRWM, Vlogs & Alltagsmomente – dein persönliches Creator-Universum.
+                </p>
+              </div>
+
+              <div class="flex flex-wrap items-center gap-2.5">
+                <button onclick="simulateNewDay()" class="px-4 py-2.5 rounded-2xl bg-white hover:bg-pink-50 border accent-border text-xs sm:text-sm font-semibold text-ink flex items-center gap-2 shadow-sm active:scale-95 transition">
+                  <i data-lucide="wand-2" class="w-4 h-4 accent-text"></i>
+                  <span>Neuen Tag simulieren</span>
+                </button>
+                <button onclick="openUploadModal()" class="px-4 py-2.5 rounded-2xl accent-bg accent-bg-hover text-white text-xs sm:text-sm font-semibold flex items-center gap-2 shadow-soft active:scale-95 transition">
+                  <i data-lucide="video" class="w-4 h-4"></i>
+                  <span>Video hochladen</span>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- 4 KPI Cards -->
+          <div class="grid grid-cols-2 lg:grid-cols-4 gap-3.5 sm:gap-5">
+            <!-- Subscribers -->
+            <div class="studio-card studio-card-hover p-4 sm:p-5">
+              <div class="flex items-center justify-between mb-3">
+                <span class="w-10 h-10 rounded-2xl accent-soft-bg accent-text flex items-center justify-center">
+                  <i data-lucide="users" class="w-5 h-5"></i>
+                </span>
+                <span id="kpiSubsTrend" class="text-[11px] font-bold text-emerald-600 bg-emerald-50 px-2.5 py-0.5 rounded-full">
+                  +0 heute
+                </span>
+              </div>
+              <p class="text-xs font-medium text-gray-500">Abonnenten & Follower</p>
+              <p id="kpiSubscribers" class="text-2xl sm:text-3xl font-bold text-ink mt-0.5">0</p>
+            </div>
+
+            <!-- Total Views -->
+            <div class="studio-card studio-card-hover p-4 sm:p-5">
+              <div class="flex items-center justify-between mb-3">
+                <span class="w-10 h-10 rounded-2xl accent-soft-bg accent-text flex items-center justify-center">
+                  <i data-lucide="eye" class="w-5 h-5"></i>
+                </span>
+                <span id="kpiViewsTrend" class="text-[11px] font-bold text-emerald-600 bg-emerald-50 px-2.5 py-0.5 rounded-full">
+                  +0 heute
+                </span>
+              </div>
+              <p class="text-xs font-medium text-gray-500">Gesamtaufrufe</p>
+              <p id="kpiViews" class="text-2xl sm:text-3xl font-bold text-ink mt-0.5">0</p>
+            </div>
+
+            <!-- Total Likes -->
+            <div class="studio-card studio-card-hover p-4 sm:p-5">
+              <div class="flex items-center justify-between mb-3">
+                <span class="w-10 h-10 rounded-2xl accent-soft-bg accent-text flex items-center justify-center">
+                  <i data-lucide="heart" class="w-5 h-5"></i>
+                </span>
+                <span id="kpiLikesRate" class="text-[11px] font-bold accent-text accent-soft-bg px-2.5 py-0.5 rounded-full">
+                  0 % Rate
+                </span>
+              </div>
+              <p class="text-xs font-medium text-gray-500">Gesamtlikes</p>
+              <p id="kpiLikes" class="text-2xl sm:text-3xl font-bold text-ink mt-0.5">0</p>
+            </div>
+
+            <!-- Total Videos -->
+            <div class="studio-card studio-card-hover p-4 sm:p-5">
+              <div class="flex items-center justify-between mb-3">
+                <span class="w-10 h-10 rounded-2xl accent-soft-bg accent-text flex items-center justify-center">
+                  <i data-lucide="film" class="w-5 h-5"></i>
+                </span>
+                <span id="kpiCommentsBadge" class="text-[11px] font-bold text-purple-700 bg-purple-50 px-2.5 py-0.5 rounded-full">
+                  0 Kommentare
+                </span>
+              </div>
+              <p class="text-xs font-medium text-gray-500">Hochgeladene Videos</p>
+              <p id="kpiVideos" class="text-2xl sm:text-3xl font-bold text-ink mt-0.5">0</p>
+            </div>
+          </div>
+
+          <!-- Chart + Latest Community Highlights -->
+          <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+            <!-- Growth Chart (2 cols) -->
+            <div class="studio-card p-5 sm:p-6 lg:col-span-2 flex flex-col justify-between">
+              <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+                <div>
+                  <h3 class="font-bold text-base sm:text-lg text-ink">Kanalentwicklung</h3>
+                  <p class="text-xs text-gray-500">Simulierter Verlauf deiner Aufrufe & Abonnenten</p>
+                </div>
+                <div class="flex items-center gap-1.5 bg-pink-50/80 p-1 rounded-xl border accent-border">
+                  <button onclick="setChartMetric('views')" id="chartBtnViews" class="px-3 py-1 rounded-lg text-xs font-semibold accent-bg text-white transition">Aufrufe</button>
+                  <button onclick="setChartMetric('subs')" id="chartBtnSubs" class="px-3 py-1 rounded-lg text-xs font-semibold text-gray-600 hover:text-ink transition">Abonnenten</button>
+                </div>
+              </div>
+
+              <!-- Interactive SVG Chart Container -->
+              <div id="dashboardChartContainer" class="w-full h-56 sm:h-64 relative"></div>
+            </div>
+
+            <!-- Quick Wishes & Community Pulse (1 col) -->
+            <div class="studio-card p-5 sm:p-6 flex flex-col justify-between">
+              <div>
+                <div class="flex items-center justify-between mb-3">
+                  <h3 class="font-bold text-base text-ink flex items-center gap-2">
+                    <i data-lucide="sparkles" class="w-4 h-4 accent-text"></i>
+                    <span>Aktuelle Video-Wünsche</span>
+                  </h3>
+                  <button onclick="switchTab('wishes')" class="text-xs font-semibold accent-text hover:underline">Alle</button>
+                </div>
+                <div id="dashboardWishesList" class="space-y-2.5"></div>
+              </div>
+
+              <div class="mt-5 pt-4 border-t accent-border">
+                <div class="flex items-center justify-between text-xs mb-1.5">
+                  <span class="font-semibold text-gray-600">Nächster Meilenstein</span>
+                  <span id="dashMilestoneLabel" class="font-bold accent-text">100 Abonnenten</span>
+                </div>
+                <div class="w-full h-2 bg-pink-100 rounded-full overflow-hidden">
+                  <div id="dashMilestoneBar" class="h-full accent-bg rounded-full transition-all duration-500" style="width: 10%"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Latest Uploads Section -->
+          <div class="space-y-4">
+            <div class="flex items-center justify-between">
+              <div>
+                <h3 class="font-bold text-lg text-ink">Deine letzten Uploads</h3>
+                <p class="text-xs text-gray-500">Tippe auf ein Video, um es abzuspielen oder Kommentare zu lesen</p>
+              </div>
+              <button onclick="switchTab('videos')" class="text-xs sm:text-sm font-semibold accent-text hover:underline flex items-center gap-1">
+                <span>Alle Videos</span>
+                <i data-lucide="arrow-right" class="w-4 h-4"></i>
+              </button>
+            </div>
+
+            <div id="dashboardRecentVideos" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-5"></div>
+          </div>
+        </section>
+
+        <!-- 2. MEINE VIDEOS VIEW -->
+        <section id="view-videos" class="tab-view hidden animate-view space-y-6">
+          <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+            <div>
+              <h2 class="font-editorial text-2xl sm:text-3xl font-bold text-ink">Meine Videobibliothek</h2>
+              <p class="text-xs sm:text-sm text-gray-500 mt-0.5">Alle Videos sind sicher & privat in deiner lokalen Datenbank gespeichert</p>
+            </div>
+            <button onclick="openUploadModal()" class="self-start sm:self-auto px-4 py-2.5 rounded-2xl accent-bg accent-bg-hover text-white text-sm font-semibold flex items-center gap-2 shadow-soft active:scale-95 transition">
+              <i data-lucide="plus" class="w-4 h-4"></i>
+              <span>Neues Video</span>
+            </button>
+          </div>
+
+          <!-- Search, Filter & Sort Toolbar -->
+          <div class="studio-card p-4 space-y-3.5">
+            <div class="flex flex-col md:flex-row gap-3">
+              <!-- Search Input -->
+              <div class="relative flex-1">
+                <i data-lucide="search" class="w-4 h-4 text-gray-400 absolute left-3.5 top-1/2 -translate-y-1/2"></i>
+                <input type="text" id="videoSearchInput" oninput="renderVideosLibrary()" placeholder="Nach Videotitel oder Beschreibung suchen..." class="w-full pl-10 pr-4 py-2.5 rounded-xl bg-pink-50/50 border accent-border text-sm focus:outline-none focus:ring-2 focus:ring-pink-300" />
+              </div>
+
+              <!-- Platform Filter -->
+              <select id="videoPlatformFilter" onchange="renderVideosLibrary()" class="px-3.5 py-2.5 rounded-xl bg-pink-50/50 border accent-border text-sm font-medium text-ink focus:outline-none">
+                <option value="all">Alle Plattformen</option>
+                <option value="YouTube">YouTube</option>
+                <option value="TikTok">TikTok</option>
+                <option value="Beide">YouTube & TikTok</option>
+              </select>
+
+              <!-- Sort Select -->
+              <select id="videoSortSelect" onchange="renderVideosLibrary()" class="px-3.5 py-2.5 rounded-xl bg-pink-50/50 border accent-border text-sm font-medium text-ink focus:outline-none">
+                <option value="newest">Neueste zuerst</option>
+                <option value="views">Meiste Aufrufe</option>
+                <option value="likes">Meiste Likes</option>
+                <option value="comments">Meiste Kommentare</option>
+              </select>
+            </div>
+
+            <!-- Category Pills + Favorites Toggle -->
+            <div class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1" id="categoryFilterPills">
+              <button onclick="setCategoryFilter('all')" data-cat="all" class="cat-pill px-3.5 py-1.5 rounded-full text-xs font-semibold accent-bg text-white shrink-0 transition">Alle</button>
+              <button onclick="setCategoryFilter('favorites')" data-cat="favorites" class="cat-pill px-3.5 py-1.5 rounded-full text-xs font-semibold bg-pink-50 text-gray-700 hover:bg-pink-100 shrink-0 transition">⭐ Favoriten</button>
+              <button onclick="setCategoryFilter('GRWM')" data-cat="GRWM" class="cat-pill px-3.5 py-1.5 rounded-full text-xs font-semibold bg-pink-50 text-gray-700 hover:bg-pink-100 shrink-0 transition">GRWM</button>
+              <button onclick="setCategoryFilter('Beauty')" data-cat="Beauty" class="cat-pill px-3.5 py-1.5 rounded-full text-xs font-semibold bg-pink-50 text-gray-700 hover:bg-pink-100 shrink-0 transition">Beauty</button>
+              <button onclick="setCategoryFilter('Lifestyle')" data-cat="Lifestyle" class="cat-pill px-3.5 py-1.5 rounded-full text-xs font-semibold bg-pink-50 text-gray-700 hover:bg-pink-100 shrink-0 transition">Lifestyle</button>
+              <button onclick="setCategoryFilter('Vlog')" data-cat="Vlog" class="cat-pill px-3.5 py-1.5 rounded-full text-xs font-semibold bg-pink-50 text-gray-700 hover:bg-pink-100 shrink-0 transition">Vlog</button>
+              <button onclick="setCategoryFilter('Shopping')" data-cat="Shopping" class="cat-pill px-3.5 py-1.5 rounded-full text-xs font-semibold bg-pink-50 text-gray-700 hover:bg-pink-100 shrink-0 transition">Shopping</button>
+              <button onclick="setCategoryFilter('Fashion')" data-cat="Fashion" class="cat-pill px-3.5 py-1.5 rounded-full text-xs font-semibold bg-pink-50 text-gray-700 hover:bg-pink-100 shrink-0 transition">Fashion</button>
+              <button onclick="setCategoryFilter('Alltag')" data-cat="Alltag" class="cat-pill px-3.5 py-1.5 rounded-full text-xs font-semibold bg-pink-50 text-gray-700 hover:bg-pink-100 shrink-0 transition">Alltag</button>
+            </div>
+          </div>
+
+          <!-- Videos Grid -->
+          <div id="videosLibraryGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5"></div>
+        </section>
+
+        <!-- 3. COMMUNITY VIEW -->
+        <section id="view-community" class="tab-view hidden animate-view space-y-6">
+          <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+            <div>
+              <h2 class="font-editorial text-2xl sm:text-3xl font-bold text-ink">Simulierte Community</h2>
+              <p class="text-xs sm:text-sm text-gray-500 mt-0.5">Reaktionen, Komplimente & Fragen deiner fiktiven Stammzuschauer</p>
+            </div>
+            <button onclick="generateFreshCommunityWave()" class="self-start sm:self-auto px-4 py-2.5 rounded-2xl bg-white hover:bg-pink-50 border accent-border text-xs sm:text-sm font-semibold accent-text flex items-center gap-2 shadow-sm active:scale-95 transition">
+              <i data-lucide="sparkles" class="w-4 h-4"></i>
+              <span>Neue Kommentare simulieren</span>
+            </button>
+          </div>
+
+          <!-- Filter Bar -->
+          <div class="studio-card p-4 flex flex-col sm:flex-row gap-3">
+            <select id="communityVideoFilter" onchange="renderCommunityView()" class="flex-1 px-3.5 py-2.5 rounded-xl bg-pink-50/50 border accent-border text-sm font-medium text-ink focus:outline-none">
+              <option value="all">Alle Videos anzeigen</option>
+            </select>
+            <select id="communityTypeFilter" onchange="renderCommunityView()" class="px-3.5 py-2.5 rounded-xl bg-pink-50/50 border accent-border text-sm font-medium text-ink focus:outline-none">
+              <option value="all">Alle Kommentare</option>
+              <option value="unreplied">Noch unbeantwortet</option>
+              <option value="hearted">Von Emmy geherzt ❤️</option>
+            </select>
+          </div>
+
+          <!-- Active Fans Strip -->
+          <div class="studio-card p-4">
+            <p class="text-xs font-bold uppercase tracking-wider text-gray-400 mb-3">Deine treuesten Stammzuschauer (Fiktiv)</p>
+            <div id="topFansStrip" class="flex items-center gap-3 overflow-x-auto no-scrollbar pb-1"></div>
+          </div>
+
+          <!-- Comments Feed -->
+          <div id="communityCommentsList" class="space-y-3.5"></div>
+        </section>
+
+        <!-- 4. VIDEO-WÜNSCHE & IDEEN VIEW -->
+        <section id="view-wishes" class="tab-view hidden animate-view space-y-6">
+          <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+            <div>
+              <h2 class="font-editorial text-2xl sm:text-3xl font-bold text-ink">Video-Wünsche & Ideen</h2>
+              <p class="text-xs sm:text-sm text-gray-500 mt-0.5">Wünsche deiner fiktiven Community & dein privates Creator-Notizbuch</p>
+            </div>
+            <button onclick="generateMoreWishes()" class="self-start sm:self-auto px-4 py-2.5 rounded-2xl bg-white hover:bg-pink-50 border accent-border text-xs sm:text-sm font-semibold accent-text flex items-center gap-2 shadow-sm active:scale-95 transition">
+              <i data-lucide="wand-2" class="w-4 h-4"></i>
+              <span>Neue Zuschauer-Wünsche</span>
+            </button>
+          </div>
+
+          <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+            <!-- Left 2 Cols: Viewer Video Wishes -->
+            <div class="lg:col-span-2 space-y-4">
+              <div class="flex items-center justify-between">
+                <h3 class="font-bold text-base text-ink flex items-center gap-2">
+                  <i data-lucide="heart-handshake" class="w-5 h-5 accent-text"></i>
+                  <span>Wünsche deiner Zuschauer</span>
+                </h3>
+                <select id="wishStatusFilter" onchange="renderWishesView()" class="px-3 py-1.5 rounded-xl bg-white border accent-border text-xs font-semibold text-ink">
+                  <option value="all">Alle Wünsche</option>
+                  <option value="open">Offen</option>
+                  <option value="planned">Geplant ✨</option>
+                  <option value="done">Umgesetzt ✓</option>
+                </select>
+              </div>
+              <div id="wishesListContainer" class="space-y-3"></div>
+            </div>
+
+            <!-- Right 1 Col: Emmy's Private Idea Notebook -->
+            <div class="space-y-4">
+              <h3 class="font-bold text-base text-ink flex items-center gap-2">
+                <i data-lucide="notebook-pen" class="w-5 h-5 accent-text"></i>
+                <span>Emmys Ideen-Sammlung</span>
+              </h3>
+
+              <div class="studio-card p-4 space-y-3">
+                <input type="text" id="newIdeaTitle" placeholder="Neue Video-Idee notieren..." class="w-full px-3.5 py-2.5 rounded-xl bg-pink-50/50 border accent-border text-sm focus:outline-none focus:ring-2 focus:ring-pink-300" />
+                <div class="flex gap-2">
+                  <select id="newIdeaCategory" class="flex-1 px-3 py-2 rounded-xl bg-pink-50/50 border accent-border text-xs font-medium text-ink">
+                    <option value="GRWM">GRWM</option>
+                    <option value="Beauty">Beauty</option>
+                    <option value="Lifestyle">Lifestyle</option>
+                    <option value="Vlog">Vlog</option>
+                    <option value="Shopping">Shopping</option>
+                    <option value="Fashion">Fashion</option>
+                    <option value="Alltag">Alltag</option>
+                  </select>
+                  <button onclick="addCreatorIdea()" class="px-4 py-2 rounded-xl accent-bg accent-bg-hover text-white text-xs font-semibold transition">
+                    Speichern
+                  </button>
+                </div>
+              </div>
+
+              <div id="creatorIdeasList" class="space-y-2.5"></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 5. STATISTIKEN & ANALYTICS VIEW -->
+        <section id="view-analytics" class="tab-view hidden animate-view space-y-6">
+          <div>
+            <h2 class="font-editorial text-2xl sm:text-3xl font-bold text-ink">Kanal-Statistiken & Trends</h2>
+            <p class="text-xs sm:text-sm text-gray-500 mt-0.5">Simulierte Performance-Analyse basierend auf deinen Uploads</p>
+          </div>
+
+          <!-- Platform Split & Engagement Summary -->
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+            <div class="studio-card p-5">
+              <p class="text-xs font-semibold text-gray-500 uppercase tracking-wider">Durchschn. Aufrufe / Video</p>
+              <p id="statAvgViews" class="text-3xl font-bold text-ink mt-2">0</p>
+              <p class="text-xs text-gray-500 mt-1">Simulierte Reichweite pro Upload</p>
+            </div>
+            <div class="studio-card p-5">
+              <p class="text-xs font-semibold text-gray-500 uppercase tracking-wider">Like-Quote (Engagement)</p>
+              <p id="statEngagementRate" class="text-3xl font-bold accent-text mt-2">0 %</p>
+              <p class="text-xs text-gray-500 mt-1">Verhältnis von Likes zu Aufrufen</p>
+            </div>
+            <div class="studio-card p-5">
+              <p class="text-xs font-semibold text-gray-500 uppercase tracking-wider">Beliebteste Kategorie</p>
+              <p id="statTopCategory" class="text-3xl font-bold text-ink mt-2">–</p>
+              <p class="text-xs text-gray-500 mt-1">Kategorie mit den meisten Aufrufen</p>
+            </div>
+          </div>
+
+          <!-- Platform Distribution + Subscribers History -->
+          <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+            <div class="studio-card p-5 sm:p-6">
+              <h3 class="font-bold text-base text-ink mb-1">Abonnenten-Entwicklung</h3>
+              <p class="text-xs text-gray-500 mb-4">Wachstum deines Kanals Emmy🌟 über die letzten Tage</p>
+              <div id="analyticsSubsChart" class="w-full h-56"></div>
+            </div>
+
+            <div class="studio-card p-5 sm:p-6">
+              <h3 class="font-bold text-base text-ink mb-1">Plattform-Verteilung</h3>
+              <p class="text-xs text-gray-500 mb-5">Aufrufe & Videos nach YouTube vs. TikTok</p>
+              <div id="platformComparisonContainer" class="space-y-4"></div>
+            </div>
+          </div>
+
+          <!-- Video Performance Comparison Table / Bars -->
+          <div class="studio-card p-5 sm:p-6">
+            <h3 class="font-bold text-base sm:text-lg text-ink mb-1">Video-Performance im Vergleich</h3>
+            <p class="text-xs text-gray-500 mb-5">Aufrufe und Likes pro hochgeladenem Video</p>
+            <div id="videoComparisonBars" class="space-y-4"></div>
+          </div>
+        </section>
+
+        <!-- 6. MEILENSTEINE, KANAL & SPEICHER VIEW -->
+        <section id="view-studio" class="tab-view hidden animate-view space-y-6">
+          <div>
+            <h2 class="font-editorial text-2xl sm:text-3xl font-bold text-ink">Meilensteine & Studio-Einstellungen</h2>
+            <p class="text-xs sm:text-sm text-gray-500 mt-0.5">Deine Erfolge, Kanalgestaltung, PIN-Schutz & iPhone-Speicherverwaltung</p>
+          </div>
+
+          <!-- Milestones Grid -->
+          <div class="studio-card p-5 sm:p-6">
+            <div class="flex items-center justify-between mb-4">
+              <div>
+                <h3 class="font-bold text-base sm:text-lg text-ink">Creator-Meilensteine & Auszeichnungen</h3>
+                <p class="text-xs text-gray-500">Schalte Erfolge durch neue Videos, Aufrufe & Community-Interaktionen frei</p>
+              </div>
+              <span id="milestonesUnlockedCount" class="px-3 py-1 rounded-full accent-soft-bg accent-text text-xs font-bold">0 / 6</span>
+            </div>
+            <div id="milestonesGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+          </div>
+
+          <!-- Settings & Storage Grid -->
+          <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+            <!-- Channel Customization & PIN -->
+            <div class="studio-card p-5 sm:p-6 space-y-5">
+              <h3 class="font-bold text-base sm:text-lg text-ink flex items-center gap-2">
+                <i data-lucide="palette" class="w-5 h-5 accent-text"></i>
+                <span>Kanalgestaltung & Privatsphäre</span>
+              </h3>
+
+              <div class="space-y-3">
+                <div>
+                  <label class="block text-xs font-semibold text-gray-600 mb-1">Kanalname</label>
+                  <input type="text" id="settingChannelName" class="w-full px-3.5 py-2.5 rounded-xl bg-pink-50/40 border accent-border text-sm font-semibold" />
+                </div>
+
+                <div>
+                  <label class="block text-xs font-semibold text-gray-600 mb-1">Kanal-Bio / Motto</label>
+                  <textarea id="settingChannelBio" rows="2" class="w-full px-3.5 py-2.5 rounded-xl bg-pink-50/40 border accent-border text-sm"></textarea>
+                </div>
+
+                <div>
+                  <label class="block text-xs font-semibold text-gray-600 mb-1.5">Studio-Farbwelt</label>
+                  <div class="grid grid-cols-3 gap-2.5">
+                    <button type="button" onclick="setStudioTheme('pink')" class="p-2.5 rounded-xl border border-pink-300 bg-[#FFF8FA] text-xs font-semibold text-[#E11D74] flex items-center justify-center gap-1.5">
+                      <span class="w-3 h-3 rounded-full bg-[#E11D74]"></span> Pastellrosa
+                    </button>
+                    <button type="button" onclick="setStudioTheme('peach')" class="p-2.5 rounded-xl border border-orange-200 bg-[#FFF9F6] text-xs font-semibold text-[#E04F5F] flex items-center justify-center gap-1.5">
+                      <span class="w-3 h-3 rounded-full bg-[#E04F5F]"></span> Pfirsich-Rosé
+                    </button>
+                    <button type="button" onclick="setStudioTheme('lavender')" class="p-2.5 rounded-xl border border-purple-200 bg-[#FAF8FF] text-xs font-semibold text-[#9333EA] flex items-center justify-center gap-1.5">
+                      <span class="w-3 h-3 rounded-full bg-[#9333EA]"></span> Lavendel
+                    </button>
+                  </div>
+                </div>
+
+                <div class="pt-2 border-t accent-border">
+                  <label class="block text-xs font-semibold text-gray-600 mb-1">Optionaler 4-stelliger Studio-PIN (leer lassen = deaktiviert)</label>
+                  <div class="flex gap-2">
+                    <input type="password" inputmode="numeric" maxlength="4" pattern="[0-9]*" id="settingPinInput" placeholder="z. B. 1234" class="flex-1 px-3.5 py-2.5 rounded-xl bg-pink-50/40 border accent-border text-sm tracking-widest" />
+                    <button type="button" onclick="saveStudioSettings()" class="px-4 py-2.5 rounded-xl accent-bg accent-bg-hover text-white text-xs sm:text-sm font-semibold transition">
+                      Speichern
+                    </button>
+                  </div>
+                  <p id="pinStatusHelper" class="text-[11px] text-gray-500 mt-1">Aktuell: Kein PIN aktiv (Studio öffnet direkt).</p>
+                </div>
+              </div>
+            </div>
+
+            <!-- Storage Health & Backup -->
+            <div class="studio-card p-5 sm:p-6 space-y-4">
+              <h3 class="font-bold text-base sm:text-lg text-ink flex items-center gap-2">
+                <i data-lucide="hard-drive" class="w-5 h-5 accent-text"></i>
+                <span>iPhone & Safari Speicherverwaltung</span>
+              </h3>
+
+              <div class="p-4 rounded-2xl bg-pink-50/60 border accent-border space-y-2.5">
+                <div class="flex items-center justify-between text-xs font-semibold">
+                  <span class="text-gray-700">Lokaler IndexedDB-Speicher</span>
+                  <span id="detailedStorageText" class="accent-text font-bold">Wird ermittelt...</span>
+                </div>
+                <div class="w-full h-2.5 bg-white rounded-full overflow-hidden border accent-border">
+                  <div id="detailedStorageBar" class="h-full accent-bg rounded-full transition-all duration-500" style="width: 5%"></div>
+                </div>
+                <p id="storageWarningMessage" class="text-xs text-gray-600 leading-relaxed">
+                  Deine echten Videos werden als Datei direkt in Safari/IndexedDB auf deinem Gerät gespeichert.
+                </p>
+              </div>
+
+              <div class="p-3.5 rounded-2xl bg-amber-50/80 border border-amber-200 text-xs text-amber-900 space-y-1">
+                <p class="font-semibold flex items-center gap-1.5">
+                  <i data-lucide="info" class="w-4 h-4 text-amber-600 shrink-0"></i>
+                  <span>Wichtiger Hinweis für iPhone & Safari:</span>
+                </p>
+                <p class="leading-relaxed text-amber-800">
+                  Browser-Speicher auf dem iPhone kann bei extrem wenig freiem Gerätespeicher oder beim Löschen von „Website-Daten“ in den Safari-Einstellungen geleert werden. Sichere deine Statistiken & Kommentare regelmäßig als Backup.
+                </p>
+              </div>
+
+              <div class="flex flex-wrap gap-2.5 pt-1">
+                <button type="button" onclick="exportStudioBackup()" class="px-3.5 py-2.5 rounded-xl bg-white hover:bg-pink-50 border accent-border text-xs font-semibold text-ink flex items-center gap-1.5 transition">
+                  <i data-lucide="download" class="w-4 h-4 accent-text"></i>
+                  <span>Backup exportieren (JSON)</span>
+                </button>
+                <label class="px-3.5 py-2.5 rounded-xl bg-white hover:bg-pink-50 border accent-border text-xs font-semibold text-ink flex items-center gap-1.5 cursor-pointer transition">
+                  <i data-lucide="upload" class="w-4 h-4 accent-text"></i>
+                  <span>Backup importieren</span>
+                  <input type="file" accept="application/json" onchange="importStudioBackup(event)" class="hidden" />
+                </label>
+                <button type="button" onclick="openConfirmModal('Alle Studio-Daten zurücksetzen?', 'Möchtest du wirklich alle hochgeladenen Videos, Kommentare und Statistiken unwiderruflich löschen?', resetAllStudioData)" class="px-3.5 py-2.5 rounded-xl bg-rose-50 hover:bg-rose-100 border border-rose-200 text-xs font-semibold text-rose-700 flex items-center gap-1.5 transition">
+                  <i data-lucide="trash-2" class="w-4 h-4"></i>
+                  <span>Alles zurücksetzen</span>
+                </button>
+              </div>
+            </div>
+          </div>
+        </section>
+
+      </main>
+    </div>
+  </div>
+
+  <!-- ==================== MOBILE BOTTOM NAVIGATION (iPHONE) ==================== -->
+  <nav class="lg:hidden fixed bottom-0 inset-x-0 z-30 bg-white/95 backdrop-blur-lg border-t accent-border bottom-nav-safe px-2 pt-2">
+    <div class="grid grid-cols-5 items-center max-w-md mx-auto">
+      <button data-tab="dashboard" onclick="switchTab('dashboard')" class="mob-nav-btn flex flex-col items-center justify-center py-1 gap-0.5 text-[10px] font-semibold">
+        <i data-lucide="layout-dashboard" class="w-5 h-5"></i>
+        <span>Start</span>
+      </button>
+      <button data-tab="videos" onclick="switchTab('videos')" class="mob-nav-btn flex flex-col items-center justify-center py-1 gap-0.5 text-[10px] font-semibold">
+        <i data-lucide="video" class="w-5 h-5"></i>
+        <span>Videos</span>
+      </button>
+      <!-- Center Floating Upload Trigger -->
+      <div class="flex justify-center">
+        <button onclick="openUploadModal()" aria-label="Video hochladen" class="w-12 h-12 -mt-5 rounded-2xl accent-bg text-white flex items-center justify-center shadow-float active:scale-90 transition">
+          <i data-lucide="plus" class="w-6 h-6"></i>
+        </button>
+      </div>
+      <button data-tab="community" onclick="switchTab('community')" class="mob-nav-btn flex flex-col items-center justify-center py-1 gap-0.5 text-[10px] font-semibold">
+        <i data-lucide="message-circle-heart" class="w-5 h-5"></i>
+        <span>Community</span>
+      </button>
+      <button data-tab="wishes" onclick="switchTab('wishes')" class="mob-nav-btn flex flex-col items-center justify-center py-1 gap-0.5 text-[10px] font-semibold">
+        <i data-lucide="sparkles" class="w-5 h-5"></i>
+        <span>Wünsche</span>
+      </button>
+    </div>
+    <!-- Quick Sub-Links Strip on Mobile for Analytics & Milestones -->
+    <div class="flex justify-center gap-4 pt-1.5 mt-1 border-t border-pink-100/80 text-[11px] font-semibold text-gray-500">
+      <button data-tab="analytics" onclick="switchTab('analytics')" class="mob-sub-btn flex items-center gap-1 hover:text-pink-600">
+        <i data-lucide="bar-chart-3" class="w-3.5 h-3.5"></i> Statistiken
+      </button>
+      <span>·</span>
+      <button data-tab="studio" onclick="switchTab('studio')" class="mob-sub-btn flex items-center gap-1 hover:text-pink-600">
+        <i data-lucide="award" class="w-3.5 h-3.5"></i> Meilensteine & Kanal
+      </button>
+    </div>
+  </nav>
+
+  <!-- ==================== UPLOAD VIDEO MODAL ==================== -->
+  <div id="uploadModal" class="fixed inset-0 z-50 hidden items-end sm:items-center justify-center bg-black/45 backdrop-blur-xs p-0 sm:p-4">
+    <div class="bg-white w-full sm:max-w-xl rounded-t-[28px] sm:rounded-[28px] border accent-border shadow-2xl max-h-[92vh] flex flex-col overflow-hidden animate-view">
+      <!-- Modal Header -->
+      <div class="px-6 py-4 border-b accent-border flex items-center justify-between bg-pink-50/40">
+        <div class="flex items-center gap-2.5">
+          <span class="w-9 h-9 rounded-xl accent-soft-bg accent-text flex items-center justify-center">
+            <i data-lucide="film" class="w-5 h-5"></i>
+          </span>
+          <div>
+            <h3 class="font-editorial font-bold text-lg text-ink">Neues Video hochladen</h3>
+            <p class="text-[11px] text-gray-500">Privat in deinem Studio speichern · Keine Veröffentlichung</p>
+          </div>
+        </div>
+        <button type="button" onclick="closeUploadModal()" class="p-2 rounded-xl hover:bg-pink-100 text-gray-500 transition">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+
+      <!-- Modal Body -->
+      <form id="uploadForm" onsubmit="handleVideoUploadSubmit(event)" class="p-6 overflow-y-auto space-y-4">
+        <!-- File Picker (iPhone Mediathek & Dateien kompatibel: KEIN capture-Attribut!) -->
+        <div>
+          <label class="block text-xs font-bold text-gray-700 mb-1.5">1. Video vom iPhone oder Gerät auswählen *</label>
+          <label id="videoFileDropzone" class="flex flex-col items-center justify-center p-5 rounded-2xl border-2 border-dashed accent-border bg-pink-50/40 hover:bg-pink-50 cursor-pointer transition text-center">
+            <i data-lucide="smartphone" class="w-8 h-8 accent-text mb-2"></i>
+            <span id="selectedFileName" class="text-sm font-semibold text-ink">Aus iPhone-Mediathek oder Dateien wählen</span>
+            <span id="selectedFileMeta" class="text-xs text-gray-500 mt-0.5">MP4, MOV, M4V · Bleibt 100 % lokal gespeichert</span>
+            <input type="file" id="videoFileInput" accept="video/*" onchange="handleFileSelection(event)" class="hidden" required />
+          </label>
+        </div>
+
+        <!-- Thumbnail Preview (Auto-generated from video or stylish fallback) -->
+        <div id="thumbnailPreviewWrapper" class="hidden items-center gap-4 p-3 rounded-2xl bg-pink-50/50 border accent-border">
+          <img id="uploadThumbPreview" src="" alt="Vorschaubild" class="w-24 h-16 object-cover rounded-xl bg-pink-100 border accent-border shrink-0" />
+          <div class="text-xs space-y-1">
+            <p class="font-semibold text-ink">Vorschaubild automatisch erstellt ✨</p>
+            <p id="uploadDurationText" class="text-gray-500">Videodauer wird erkannt...</p>
+          </div>
+        </div>
+
+        <!-- Title -->
+        <div>
+          <label class="block text-xs font-bold text-gray-700 mb-1">2. Videotitel *</label>
+          <input type="text" id="uploadTitle" required placeholder="z. B. Mein gemütliches Herbst-GRWM & Kaffee ☕✨" class="w-full px-4 py-2.5 rounded-xl bg-pink-50/40 border accent-border text-sm focus:outline-none focus:ring-2 focus:ring-pink-300" />
+        </div>
+
+        <!-- Description -->
+        <div>
+          <label class="block text-xs font-bold text-gray-700 mb-1">3. Videobeschreibung</label>
+          <textarea id="uploadDescription" rows="2" placeholder="Worum geht es in deinem Video? Produkte, Outfits oder Gedanken..." class="w-full px-4 py-2.5 rounded-xl bg-pink-50/40 border accent-border text-sm focus:outline-none focus:ring-2 focus:ring-pink-300"></textarea>
+        </div>
+
+        <!-- Platform & Category -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+          <div>
+            <label class="block text-xs font-bold text-gray-700 mb-1">4. Plattform</label>
+            <select id="uploadPlatform" class="w-full px-3.5 py-2.5 rounded-xl bg-pink-50/40 border accent-border text-sm font-medium text-ink focus:outline-none">
+              <option value="Beide">YouTube & TikTok (Beide)</option>
+              <option value="YouTube">YouTube</option>
+              <option value="TikTok">TikTok</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-gray-700 mb-1">5. Kategorie</label>
+            <select id="uploadCategory" class="w-full px-3.5 py-2.5 rounded-xl bg-pink-50/40 border accent-border text-sm font-medium text-ink focus:outline-none">
+              <option value="GRWM">GRWM</option>
+              <option value="Beauty">Beauty</option>
+              <option value="Lifestyle">Lifestyle</option>
+              <option value="Vlog">Vlog</option>
+              <option value="Shopping">Shopping</option>
+              <option value="Fashion">Fashion</option>
+              <option value="Alltag">Alltag</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Comment Mood -->
+        <div>
+          <label class="block text-xs font-bold text-gray-700 mb-1.5">6. Gewünschte Kommentar-Stimmung der Community</label>
+          <div class="grid grid-cols-3 gap-2">
+            <label class="cursor-pointer">
+              <input type="radio" name="uploadMood" value="excited" checked class="peer sr-only" />
+              <div class="p-2.5 rounded-xl border accent-border bg-white peer-checked:bg-pink-100 peer-checked:border-pink-500 text-center transition">
+                <span class="block text-base">🤩</span>
+                <span class="text-[11px] font-semibold text-ink">Besonders begeistert</span>
+              </div>
+            </label>
+            <label class="cursor-pointer">
+              <input type="radio" name="uploadMood" value="positive" class="peer sr-only" />
+              <div class="p-2.5 rounded-xl border accent-border bg-white peer-checked:bg-pink-100 peer-checked:border-pink-500 text-center transition">
+                <span class="block text-base">💕</span>
+                <span class="text-[11px] font-semibold text-ink">Positiv & herzlich</span>
+              </div>
+            </label>
+            <label class="cursor-pointer">
+              <input type="radio" name="uploadMood" value="mixed" class="peer sr-only" />
+              <div class="p-2.5 rounded-xl border accent-border bg-white peer-checked:bg-pink-100 peer-checked:border-pink-500 text-center transition">
+                <span class="block text-base">💬</span>
+                <span class="text-[11px] font-semibold text-ink">Gemischt & Fragen</span>
+              </div>
+            </label>
+          </div>
+        </div>
+
+        <!-- Submit Footer -->
+        <div class="pt-3 flex items-center justify-end gap-2.5 border-t accent-border">
+          <button type="button" onclick="closeUploadModal()" class="px-4 py-2.5 rounded-xl border accent-border text-sm font-semibold text-gray-600 hover:bg-gray-50 transition">
+            Abbrechen
+          </button>
+          <button type="submit" id="uploadSubmitBtn" class="px-5 py-2.5 rounded-xl accent-bg accent-bg-hover text-white text-sm font-semibold flex items-center gap-2 shadow-soft transition">
+            <i data-lucide="check" class="w-4 h-4"></i>
+            <span>Im Studio speichern</span>
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ==================== VIDEO DETAIL & PLAYER MODAL ==================== -->
+  <div id="videoDetailModal" class="fixed inset-0 z-50 hidden items-end sm:items-center justify-center bg-black/55 backdrop-blur-xs p-0 sm:p-4">
+    <div class="bg-white w-full sm:max-w-3xl rounded-t-[28px] sm:rounded-[28px] border accent-border shadow-2xl max-h-[94vh] flex flex-col overflow-hidden animate-view">
+      <!-- Header -->
+      <div class="px-5 py-3.5 border-b accent-border flex items-center justify-between bg-pink-50/40">
+        <div class="flex items-center gap-2 min-w-0">
+          <span id="detailPlatformBadge" class="px-2.5 py-0.5 rounded-full text-[11px] font-bold accent-soft-bg accent-text shrink-0">YouTube</span>
+          <h3 id="detailModalTitle" class="font-bold text-sm sm:text-base text-ink truncate">Videotitel</h3>
+        </div>
+        <div class="flex items-center gap-1.5 shrink-0">
+          <button type="button" id="detailFavoriteBtn" onclick="toggleCurrentVideoFavorite()" class="p-2 rounded-xl hover:bg-pink-100 text-gray-500 transition" title="Favorit">
+            <i data-lucide="star" class="w-4 h-4"></i>
+          </button>
+          <button type="button" onclick="toggleEditVideoForm()" class="p-2 rounded-xl hover:bg-pink-100 text-gray-600 transition" title="Bearbeiten">
+            <i data-lucide="pencil" class="w-4 h-4"></i>
+          </button>
+          <button type="button" onclick="closeVideoDetailModal()" class="p-2 rounded-xl hover:bg-pink-100 text-gray-500 transition">
+            <i data-lucide="x" class="w-5 h-5"></i>
+          </button>
+        </div>
+      </div>
+
+      <!-- Scrollable Content -->
+      <div class="overflow-y-auto p-5 sm:p-6 space-y-5">
+        <!-- HTML5 Video Player (iOS Safari Optimized with playsinline) -->
+        <div class="w-full rounded-2xl overflow-hidden bg-black aspect-video relative flex items-center justify-center shadow-inner">
+          <video id="detailVideoPlayer" playsinline controls preload="metadata" class="w-full h-full max-h-[52vh] object-contain"></video>
+          <div id="detailVideoMissingFallback" class="hidden text-center p-6 text-white/90 space-y-2">
+            <i data-lucide="video-off" class="w-10 h-10 mx-auto text-pink-300"></i>
+            <p class="text-sm font-semibold">Videodatei nicht mehr im lokalen Speicher</p>
+            <p class="text-xs text-white/70 max-w-sm">Die Metadaten & Kommentare sind erhalten geblieben, aber die Videodatei wurde vom Browser-Cache bereinigt.</p>
+          </div>
+        </div>
+
+        <!-- Edit Video Form (Hidden by default) -->
+        <form id="editVideoForm" onsubmit="saveVideoEdits(event)" class="hidden p-4 rounded-2xl bg-pink-50/70 border accent-border space-y-3">
+          <p class="text-xs font-bold accent-text uppercase tracking-wider">Video-Details bearbeiten</p>
+          <input type="text" id="editVideoTitle" required class="w-full px-3.5 py-2 rounded-xl bg-white border accent-border text-sm font-semibold" />
+          <textarea id="editVideoDesc" rows="2" class="w-full px-3.5 py-2 rounded-xl bg-white border accent-border text-sm"></textarea>
+          <div class="grid grid-cols-2 gap-2.5">
+            <select id="editVideoPlatform" class="px-3 py-2 rounded-xl bg-white border accent-border text-xs font-semibold">
+              <option value="Beide">YouTube & TikTok</option>
+              <option value="YouTube">YouTube</option>
+              <option value="TikTok">TikTok</option>
+            </select>
+            <select id="editVideoCategory" class="px-3 py-2 rounded-xl bg-white border accent-border text-xs font-semibold">
+              <option value="GRWM">GRWM</option>
+              <option value="Beauty">Beauty</option>
+              <option value="Lifestyle">Lifestyle</option>
+              <option value="Vlog">Vlog</option>
+              <option value="Shopping">Shopping</option>
+              <option value="Fashion">Fashion</option>
+              <option value="Alltag">Alltag</option>
+            </select>
+          </div>
+          <div class="flex justify-end gap-2">
+            <button type="button" onclick="toggleEditVideoForm()" class="px-3 py-1.5 rounded-xl text-xs font-semibold text-gray-600 hover:bg-white">Abbrechen</button>
+            <button type="submit" class="px-4 py-1.5 rounded-xl accent-bg text-white text-xs font-semibold">Änderungen speichern</button>
+          </div>
+        </form>
+
+        <!-- Stats & Info Bar -->
+        <div class="flex flex-wrap items-center justify-between gap-3 pb-4 border-b accent-border">
+          <div class="space-y-1">
+            <div class="flex flex-wrap items-center gap-2 text-xs text-gray-500">
+              <span id="detailCategoryTag" class="px-2.5 py-0.5 rounded-full bg-pink-50 border accent-border font-semibold text-ink">GRWM</span>
+              <span id="detailDateText">Hochgeladen am ...</span>
+            </div>
+            <p id="detailDescriptionText" class="text-sm text-gray-700 pt-1"></p>
+          </div>
+
+          <div class="flex items-center gap-4 bg-pink-50/70 px-4 py-2.5 rounded-2xl border accent-border">
+            <div class="text-center">
+              <p id="detailViewsCount" class="text-base font-bold text-ink">0</p>
+              <p class="text-[10px] text-gray-500 uppercase">Aufrufe</p>
+            </div>
+            <div class="w-px h-7 bg-pink-200"></div>
+            <div class="text-center">
+              <p id="detailLikesCount" class="text-base font-bold accent-text">0</p>
+              <p class="text-[10px] text-gray-500 uppercase">Likes</p>
+            </div>
+            <div class="w-px h-7 bg-pink-200"></div>
+            <div class="text-center">
+              <p id="detailCommentsCount" class="text-base font-bold text-ink">0</p>
+              <p class="text-[10px] text-gray-500 uppercase">Kommentare</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Action Buttons inside Detail -->
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <button type="button" onclick="boostCurrentVideoEngagement()" class="px-3.5 py-2 rounded-xl accent-soft-bg hover:bg-pink-200/70 accent-text text-xs font-semibold flex items-center gap-1.5 transition">
+            <i data-lucide="sparkles" class="w-4 h-4"></i>
+            <span>Mehr Aufrufe & Kommentare simulieren</span>
+          </button>
+
+          <button type="button" onclick="confirmDeleteCurrentVideo()" class="px-3.5 py-2 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-700 text-xs font-semibold flex items-center gap-1.5 transition">
+            <i data-lucide="trash-2" class="w-4 h-4"></i>
+            <span>Video löschen</span>
+          </button>
+        </div>
+
+        <!-- Comments Section for this Video -->
+        <div class="space-y-3 pt-2">
+          <h4 class="font-bold text-sm text-ink flex items-center gap-2">
+            <i data-lucide="message-circle" class="w-4 h-4 accent-text"></i>
+            <span>Kommentare zu diesem Video (Fiktiv)</span>
+          </h4>
+          <div id="detailCommentsList" class="space-y-2.5"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== CUSTOM CONFIRMATION DIALOG ==================== -->
+  <div id="confirmModal" class="fixed inset-0 z-[80] hidden items-center justify-center bg-black/45 backdrop-blur-xs p-4">
+    <div class="bg-white w-full max-w-sm rounded-[24px] p-6 border accent-border shadow-2xl text-center space-y-4 animate-view">
+      <div class="w-12 h-12 mx-auto rounded-2xl bg-rose-50 text-rose-600 flex items-center justify-center">
+        <i data-lucide="alert-circle" class="w-6 h-6"></i>
+      </div>
+      <div>
+        <h4 id="confirmModalTitle" class="font-bold text-lg text-ink">Bist du sicher?</h4>
+        <p id="confirmModalMessage" class="text-xs text-gray-600 mt-1.5 leading-relaxed"></p>
+      </div>
+      <div class="flex gap-2.5 pt-2">
+        <button type="button" onclick="closeConfirmModal()" class="flex-1 py-2.5 rounded-xl border accent-border text-xs font-semibold text-gray-600 hover:bg-gray-50 transition">
+          Abbrechen
+        </button>
+        <button type="button" id="confirmModalActionBtn" class="flex-1 py-2.5 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-xs font-semibold transition">
+          Bestätigen
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== APPLICATION LOGIC & INDEXEDDB ==================== -->
+  <script>
+    /**
+     * =========================================================================
+     * EMMY CREATOR STUDIO - PERSISTENCE & SIMULATION ENGINE
+     * Optimized for iPhone Safari (IndexedDB Blob Storage + Safe ObjectURLs)
+     * =========================================================================
+     */
+
+    const DB_NAME = 'EmmyCreatorStudioDB';
+    const DB_VERSION = 1;
+    let db = null;
+
+    // Application State
+    let appState = {
+      settings: {
+        channelName: 'Emmy🌟',
+        channelBio: 'Beauty, GRWM, Vlogs & Alltagsmomente – mein persönliches Creator-Studio ✨',
+        theme: 'pink',
+        pin: '',
+        subscribers: 124,
+        history: [] // [{ date: '10.12.', views: 320, subs: 124 }]
+      },
+      videos: [],    // Metadata stored in IndexedDB 'videos' store
+      comments: [],  // Simulated viewer comments stored in 'comments' store
+      wishes: [],    // Simulated viewer video requests stored in 'wishes' store
+      ideas: []      // Emmy's private idea notes stored in 'ideas' store
+    };
+
+    let currentTab = 'dashboard';
+    let currentCategoryFilter = 'all';
+    let currentChartMetric = 'views';
+    let activeDetailVideoId = null;
+    let activeVideoObjectUrl = null;
+    let pendingUploadThumbDataUrl = '';
+    let pendingUploadDuration = '';
+    let enteredPinBuffer = '';
+    let confirmCallback = null;
+
+    // Recurring Fictional Viewer Personas (Authentic German Creator Community)
+    const FICTIONAL_VIEWERS = [
+      { name: 'Mia 🌸', handle: '@mia.blossom', badge: 'Top-Fan', color: 'bg-pink-100 text-pink-700' },
+      { name: 'Lina.xoxo', handle: '@linaxoxo', badge: 'Seit Tag 1', color: 'bg-rose-100 text-rose-700' },
+      { name: 'Sophie | Beauty', handle: '@sophiebeauty', badge: 'Beauty-Bestie', color: 'bg-fuchsia-100 text-fuchsia-700' },
+      { name: 'Hannah_M', handle: '@hannah.moments', badge: 'Aktiv', color: 'bg-purple-100 text-purple-700' },
+      { name: 'Jule ✨', handle: '@julesparkle', badge: 'Top-Fan', color: 'bg-amber-100 text-amber-700' },
+      { name: 'Nora_vlogt', handle: '@noravlogs', badge: 'Supporterin', color: 'bg-pink-100 text-pink-700' },
+      { name: 'Clara & Co.', handle: '@clarastyle', badge: 'Mode-Fan', color: 'bg-rose-100 text-rose-700' },
+      { name: 'Lea_04', handle: '@lea.daily', badge: 'Stammgast', color: 'bg-purple-100 text-purple-700' },
+      { name: 'Tabea 💕', handle: '@tabealoves', badge: 'Top-Fan', color: 'bg-pink-100 text-pink-700' },
+      { name: 'Elena_style', handle: '@elenastyle', badge: 'Inspo', color: 'bg-fuchsia-100 text-fuchsia-700' }
+    ];
+
+    // Natural, varied comment templates by category & mood
+    const COMMENT_TEMPLATES = {
+      excited: [
+        'OMG Emmy!! Endlich ein neues Video von dir, hab direkt alles stehen und liegen gelassen 😭💕',
+        'Dein Vibe ist einfach unschlagbar! Ich könnte dir stundenlang zuhören ✨',
+        'Wie ästhetisch ist bitte dieses Video?! Direkt gespeichert als Inspo 🌸',
+        'Emmy🌟 liefert mal wieder komplett ab! Bester Start in meinen Abend 💖',
+        'Ich liebe deine Art so sehr, du wirkst einfach mega sympathisch und authentisch!',
+        '10/10 Video wie immer!! Bitte lade ganz bald wieder was hoch 🥰'
+      ],
+      positive: [
+        'Richtig schönes Video geworden, Emmy! Hat mir direkt gute Laune gemacht 💕',
+        'Ich mag deinen ruhigen, gemütlichen Stil total gerne. Mehr davon!',
+        'So ein schönes Licht und mega angenehme Atmosphäre in dem Clip ✨',
+        'Danke für das Video! Deine Tipps sind immer super hilfreich 🌸',
+        'Schaue deine Videos immer beim Fertigmachen, einfach pure Wohlfühl-Vibes ☕💖'
+      ],
+      mixed: [
+        'Super schönes Video! Welche Produkte genau hast du da benutzt? Würde mich mega interessieren 👀✨',
+        'Voll schön geschnitten! Beim nächsten Mal gerne noch etwas länger, ging viel zu schnell vorbei 💕',
+        'Mag den Look total! Woher ist dein Oberteil aus dem Video? 🌸',
+        'Richtig cool geworden! Machst du dazu bald auch noch ein Update oder Teil 2?',
+        'Mega gemütlich! Welche Kamera oder iPhone-Einstellung nutzt du für die Qualität? 📱✨'
+      ],
+      categorySpecific: {
+        GRWM: [
+          'Deine GRWM-Videos sind einfach meine absoluten Favoriten! Dein Make-up sitzt so schön ✨',
+          'Welchen Lipgloss trägst du da? Die Farbe steht dir unfassbar gut 💄💕'
+        ],
+        Beauty: [
+          'Danke für die ehrliche Meinung zu den Produkten! Hab mir direkt zwei Sachen notiert 🌸',
+          'Deine Haut strahlt so schön, drop bitte mal deine komplette Skincare-Routine ✨'
+        ],
+        Lifestyle: [
+          'Dein Zimmer / Setup sieht im Hintergrund so gemütlich und ästhetisch aus 🕯️💕',
+          'Solche Lifestyle-Clips motivieren mich immer direkt, meinen eigenen Tag schön zu gestalten!'
+        ],
+        Vlog: [
+          'Ich liebe deine Vlogs! Man hat richtig das Gefühl, man ist einfach mit einer Freundin unterwegs 🥰',
+          'Bitte mach noch viel mehr Vlogs aus deinem Alltag, das ist so entspannend!'
+        ],
+        Shopping: [
+          'Der Haul ist ja mal mega gut! Das zweite Teil steht dir wie angegossen 🛍️✨',
+          'Ich liebe deine Shopping-Ausbeute, du hast so einen schönen Geschmack 💕'
+        ],
+        Fashion: [
+          'Deine Outfits sind immer 10/10! Wie kombinierst du das für kältere Tage? 🧥🌸',
+          'So ein cleanes, elegantes Outfit – direkt auf meinem Pinterest-Board gespeichert!'
+        ],
+        Alltag: [
+          'Gerade diese normalen Alltagsmomente machen deinen Kanal so besonders 💖',
+          'Mega sympathisch, wie ehrlich du deinen Alltag teilst!'
+        ]
+      }
+    };
+
+    const INITIAL_WISHES_POOL = [
+      { text: 'Mach bitte mal wieder ein gemütliches GRWM für die Schule / Uni!', category: 'GRWM', votes: 64 },
+      { text: 'Kannst du deine komplette Morgenroutine zeigen? ☕🌸', category: 'Lifestyle', votes: 52 },
+      { text: 'Bitte ein neuer Shopping-Haul von deinen letzten Lieblingsteilen!', category: 'Shopping', votes: 47 },
+      { text: 'Wir brauchen unbedingt wieder einen Weekly Vlog von dir! 🎥💕', category: 'Vlog', votes: 79 },
+      { text: 'Zeig mal deine liebsten Beauty- & Lipgloss-Favoriten ✨', category: 'Beauty', votes: 41 },
+      { text: 'Outfit-Ideen für den Alltag – 5 Looks in einem Video!', category: 'Fashion', votes: 38 },
+      { text: 'What I Eat in a Day – ästhetische & leckere Rezepte 🍓', category: 'Alltag', votes: 33 },
+      { text: 'Nachtroutine & Abschminken + Q&A dabei 💬💖', category: 'GRWM', votes: 58 }
+    ];
+
+    // ==================== INDEXEDDB INITIALIZATION ====================
+    function initIndexedDB() {
+      return new Promise((resolve, reject) => {
+        if (!window.indexedDB) {
+          showToast('Dein Browser unterstützt kein IndexedDB. Bitte nutze Safari ohne privaten Modus.', 'error');
+          reject(new Error('IndexedDB not supported'));
+          return;
+        }
+
+        const request = indexedDB.open(DB_NAME, DB_VERSION);
+
+        request.onupgradeneeded = (event) => {
+          const database = event.target.result;
+          // Store for video metadata & thumbnails
+          if (!database.objectStoreNames.contains('videos')) {
+            database.createObjectStore('videos', { keyPath: 'id' });
+          }
+          // Separate store for raw video Blobs so list queries stay ultra-fast on iPhone
+          if (!database.objectStoreNames.contains('videoBlobs')) {
+            database.createObjectStore('videoBlobs', { keyPath: 'id' });
+          }
+          // Store for simulated comments
+          if (!database.objectStoreNames.contains('comments')) {
+            database.createObjectStore('comments', { keyPath: 'id' });
+          }
+          // Store for viewer video wishes
+          if (!database.objectStoreNames.contains('wishes')) {
+            database.createObjectStore('wishes', { keyPath: 'id' });
+          }
+          // Store for creator's private ideas
+          if (!database.objectStoreNames.contains('ideas')) {
+            database.createObjectStore('ideas', { keyPath: 'id' });
+          }
+          // Store for channel settings & history
+          if (!database.objectStoreNames.contains('meta')) {
+            database.createObjectStore('meta', { keyPath: 'key' });
+          }
+        };
+
+        request.onsuccess = (event) => {
+          db = event.target.result;
+          resolve(db);
+        };
+
+        request.onerror = (event) => {
+          console.error('IndexedDB error:', event.target.error);
+          showToast('Speicherfehler beim Öffnen der Datenbank. Bitte prüfe deinen iPhone-Speicherplatz.', 'error');
+          reject(event.target.error);
+        };
+      });
+    }
+
+    // Generic IndexedDB Helpers
+    function dbGetAll(storeName) {
+      return new Promise((resolve, reject) => {
+        try {
+          const tx = db.transaction(storeName, 'readonly');
+          const store = tx.objectStore(storeName);
+          const req = store.getAll();
+          req.onsuccess = () => resolve(req.result || []);
+          req.onerror = () => reject(req.error);
+        } catch (err) {
+          reject(err);
+        }
+      });
+    }
+
+    function dbGetById(storeName, id) {
+      return new Promise((resolve, reject) => {
+        try {
+          const tx = db.transaction(storeName, 'readonly');
+          const store = tx.objectStore(storeName);
+          const req = store.get(id);
+          req.onsuccess = () => resolve(req.result || null);
+          req.onerror = () => reject(req.error);
+        } catch (err) {
+          reject(err);
+        }
+      });
+    }
+
+    function dbPut(storeName, item) {
+      return new Promise((resolve, reject) => {
+        try {
+          const tx = db.transaction(storeName, 'readwrite');
+          const store = tx.objectStore(storeName);
+          const req = store.put(item);
+          req.onsuccess = () => {
+            flashSavedIndicator();
+            resolve(req.result);
+          };
+          req.onerror = () => reject(req.error);
+        } catch (err) {
+          reject(err);
+        }
+      });
+    }
+
+    function dbDelete(storeName, id) {
+      return new Promise((resolve, reject) => {
+        try {
+          const tx = db.transaction(storeName, 'readwrite');
+          const store = tx.objectStore(storeName);
+          const req = store.delete(id);
+          req.onsuccess = () => {
+            flashSavedIndicator();
+            resolve();
+          };
+          req.onerror = () => reject(req.error);
+        } catch (err) {
+          reject(err);
+        }
+      });
+    }
+
+    // ==================== BOOTSTRAP & INITIAL DATA ====================
+    async function loadAllStudioData() {
+      try {
+        const [metaList, videos, comments, wishes, ideas] = await Promise.all([
+          dbGetAll('meta'),
+          dbGetAll('videos'),
+          dbGetAll('comments'),
+          dbGetAll('wishes'),
+          dbGetAll('ideas')
+        ]);
+
+        const savedSettings = metaList.find(m => m.key === 'settings');
+        if (savedSettings && savedSettings.value) {
+          appState.settings = { ...appState.settings, ...savedSettings.value };
+        } else {
+          // Initialize 7 days of gentle starter history for charts
+          appState.settings.history = generateInitialHistory();
+          await dbPut('meta', { key: 'settings', value: appState.settings });
+        }
+
+        appState.videos = videos.sort((a, b) => b.createdAt - a.createdAt);
+        appState.comments = comments.sort((a, b) => b.createdAt - a.createdAt);
+        appState.wishes = wishes;
+        appState.ideas = ideas.sort((a, b) => b.createdAt - a.createdAt);
+
+        // Seed initial community wishes if empty
+        if (appState.wishes.length === 0) {
+          for (let i = 0; i < 4; i++) {
+            const template = INITIAL_WISHES_POOL[i];
+            const viewer = FICTIONAL_VIEWERS[i % FICTIONAL_VIEWERS.length];
+            const wish = {
+              id: 'wish_' + Date.now() + '_' + i,
+              author: viewer.name,
+              text: template.text,
+              category: template.category,
+              votes: template.votes,
+              status: 'open',
+              createdAt: Date.now() - i * 3600000
+            };
+            appState.wishes.push(wish);
+            await dbPut('wishes', wish);
+          }
+        }
+
+        // Seed 2 starter ideas if empty
+        if (appState.ideas.length === 0) {
+          const starterIdeas = [
+            { id: 'idea_1', title: 'Gemütliches Sonntags-GRWM mit Matcha', category: 'GRWM', done: false, createdAt: Date.now() },
+            { id: 'idea_2', title: 'Meine Top 5 Beauty-Produkte für den Alltag', category: 'Beauty', done: false, createdAt: Date.now() - 1000 }
+          ];
+          for (const idea of starterIdeas) {
+            appState.ideas.push(idea);
+            await dbPut('ideas', idea);
+          }
+        }
+
+        applyTheme(appState.settings.theme);
+        checkLockScreenOnBoot();
+        updateStorageEstimate();
+        renderAllViews();
+      } catch (err) {
+        console.error('Error loading studio data:', err);
+        showToast('Fehler beim Laden der Studio-Daten.', 'error');
+      }
+    }
+
+    function generateInitialHistory() {
+      const days = [];
+      const now = new Date();
+      let baseSubs = 95;
+      let baseViews = 420;
+      for (let i = 6; i >= 0; i--) {
+        const d = new Date(now);
+        d.setDate(now.getDate() - i);
+        const label = d.toLocaleDateString('de-DE', { day: '2-digit', month: '2-digit' });
+        baseSubs += Math.floor(Math.random() * 6) + 2;
+        baseViews += Math.floor(Math.random() * 90) + 40;
+        days.push({ date: label, subs: baseSubs, views: baseViews });
+      }
+      return days;
+    }
+
+    // ==================== PIN LOCK SCREEN LOGIC ====================
+    function checkLockScreenOnBoot() {
+      const pin = appState.settings.pin;
+      const lockBtn = document.getElementById('headerLockBtn');
+      if (pin && pin.length === 4) {
+        lockBtn.classList.remove('hidden');
+        lockStudio();
+      } else {
+        lockBtn.classList.add('hidden');
+      }
+    }
+
+    function lockStudio() {
+      if (!appState.settings.pin || appState.settings.pin.length !== 4) return;
+      enteredPinBuffer = '';
+      updatePinDotsUI();
+      document.getElementById('pinError').textContent = '';
+      const ls = document.getElementById('lockScreen');
+      ls.classList.remove('hidden');
+      ls.classList.add('flex');
+    }
+
+    function enterPinDigit(digit) {
+      if (enteredPinBuffer.length >= 4) return;
+      enteredPinBuffer += digit;
+      updatePinDotsUI();
+
+      if (enteredPinBuffer.length === 4) {
+        if (enteredPinBuffer === appState.settings.pin) {
+          const ls = document.getElementById('lockScreen');
+          ls.classList.add('hidden');
+          ls.classList.remove('flex');
+          enteredPinBuffer = '';
+          showToast('Willkommen zurück im Studio, Emmy🌟!', 'success');
+        } else {
+          document.getElementById('pinError').textContent = 'Falscher PIN – bitte erneut versuchen';
+          setTimeout(() => {
+            enteredPinBuffer = '';
+            updatePinDotsUI();
+          }, 450);
+        }
+      }
+    }
+
+    function backspacePin() {
+      enteredPinBuffer = enteredPinBuffer.slice(0, -1);
+      updatePinDotsUI();
+    }
+
+    function clearPinInput() {
+      enteredPinBuffer = '';
+      updatePinDotsUI();
+    }
+
+    function updatePinDotsUI() {
+      const dots = document.querySelectorAll('#pinDots span');
+      dots.forEach((dot, idx) => {
+        if (idx < enteredPinBuffer.length) {
+          dot.classList.add('accent-bg', 'border-transparent', 'scale-110');
+        } else {
+          dot.classList.remove('accent-bg', 'border-transparent', 'scale-110');
+        }
+      });
+    }
+
+    // ==================== NAVIGATION & VIEW SWITCHING ====================
+    function switchTab(tabName) {
+      currentTab = tabName;
+      document.querySelectorAll('.tab-view').forEach(sec => sec.classList.add('hidden'));
+      const target = document.getElementById('view-' + tabName);
+      if (target) {
+        target.classList.remove('hidden');
+        target.classList.remove('animate-view');
+        void target.offsetWidth; // trigger reflow
+        target.classList.add('animate-view');
+      }
+
+      // Desktop Nav Active State
+      document.querySelectorAll('.nav-btn').forEach(btn => {
+        if (btn.dataset.tab === tabName) {
+          btn.classList.add('accent-soft-bg', 'accent-text');
+          btn.classList.remove('text-gray-600', 'hover:bg-pink-50/60');
+        } else {
+          btn.classList.remove('accent-soft-bg', 'accent-text');
+          btn.classList.add('text-gray-600', 'hover:bg-pink-50/60');
+        }
+      });
+
+      // Mobile Nav Active State
+      document.querySelectorAll('.mob-nav-btn, .mob-sub-btn').forEach(btn => {
+        if (btn.dataset.tab === tabName) {
+          btn.classList.add('accent-text');
+          btn.classList.remove('text-gray-500');
+        } else {
+          btn.classList.remove('accent-text');
+          btn.classList.add('text-gray-500');
+        }
+      });
+
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      renderAllViews();
+    }
+
+    // ==================== VIDEO UPLOAD & THUMBNAIL EXTRACTION ====================
+    function openUploadModal(prefillTitle = '', prefillCategory = 'GRWM') {
+      document.getElementById('uploadForm').reset();
+      pendingUploadThumbDataUrl = '';
+      pendingUploadDuration = '';
+      document.getElementById('selectedFileName').textContent = 'Aus iPhone-Mediathek oder Dateien wählen';
+      document.getElementById('selectedFileMeta').textContent = 'MP4, MOV, M4V · Bleibt 100 % lokal gespeichert';
+      document.getElementById('thumbnailPreviewWrapper').classList.add('hidden');
+      document.getElementById('thumbnailPreviewWrapper').classList.remove('flex');
+
+      if (prefillTitle) {
+        document.getElementById('uploadTitle').value = prefillTitle;
+      }
+      if (prefillCategory) {
+        document.getElementById('uploadCategory').value = prefillCategory;
+      }
+
+      const modal = document.getElementById('uploadModal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeUploadModal() {
+      const modal = document.getElementById('uploadModal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function handleFileSelection(event) {
+      const file = event.target.files[0];
+      if (!file) return;
+
+      const sizeMB = (file.size / (1024 * 1024)).toFixed(1);
+      document.getElementById('selectedFileName').textContent = file.name;
+      document.getElementById('selectedFileMeta').textContent = `${sizeMB} MB · Bereit zum Speichern`;
+
+      // Auto-fill title if empty
+      const titleInput = document.getElementById('uploadTitle');
+      if (!titleInput.value.trim()) {
+        const cleanName = file.name.replace(/\.[^/.]+$/, '').replace(/[_-]+/g, ' ');
+        titleInput.value = cleanName.charAt(0).toUpperCase() + cleanName.slice(1);
+      }
+
+      // Extract Thumbnail safely on iOS Safari
+      extractVideoThumbnail(file);
+    }
+
+    function extractVideoThumbnail(file) {
+      const wrapper = document.getElementById('thumbnailPreviewWrapper');
+      const imgEl = document.getElementById('uploadThumbPreview');
+      const durEl = document.getElementById('uploadDurationText');
+
+      wrapper.classList.remove('hidden');
+      wrapper.classList.add('flex');
+
+      const tempUrl = URL.createObjectURL(file);
+      const tempVideo = document.createElement('video');
+      tempVideo.preload = 'metadata';
+      tempVideo.muted = true;
+      tempVideo.playsInline = true;
+      tempVideo.src = tempUrl;
+
+      const fallbackCover = createGradientCoverDataUrl(file.name);
+      pendingUploadThumbDataUrl = fallbackCover;
+      imgEl.src = fallbackCover;
+
+      const cleanup = () => {
+        try { URL.revokeObjectURL(tempUrl); } catch (e) {}
+      };
+
+      tempVideo.onloadedmetadata = () => {
+        const dur = tempVideo.duration;
+        if (dur && isFinite(dur)) {
+          const mins = Math.floor(dur / 60);
+          const secs = Math.floor(dur % 60).toString().padStart(2, '0');
+          pendingUploadDuration = `${mins}:${secs}`;
+          durEl.textContent = `Dauer: ${pendingUploadDuration} Min.`;
+          tempVideo.currentTime = Math.min(0.8, dur * 0.25);
+        } else {
+          durEl.textContent = 'Bereit für dein Studio';
+        }
+      };
+
+      tempVideo.onseeked = () => {
+        try {
+          const canvas = document.createElement('canvas');
+          canvas.width = 480;
+          canvas.height = 270;
+          const ctx = canvas.getContext('2d');
+          ctx.drawImage(tempVideo, 0, 0, canvas.width, canvas.height);
+          const dataUrl = canvas.toDataURL('image/jpeg', 0.78);
+          if (dataUrl && dataUrl.length > 1000) {
+            pendingUploadThumbDataUrl = dataUrl;
+            imgEl.src = dataUrl;
+          }
+        } catch (err) {
+          console.warn('Thumbnail canvas capture fallback used:', err);
+        } finally {
+          cleanup();
+        }
+      };
+
+      tempVideo.onerror = () => {
+        durEl.textContent = 'Ästhetisches Studio-Cover erstellt';
+        cleanup();
+      };
+    }
+
+    function createGradientCoverDataUrl(labelText) {
+      const canvas = document.createElement('canvas');
+      canvas.width = 480;
+      canvas.height = 270;
+      const ctx = canvas.getContext('2d');
+      const grad = ctx.createLinearGradient(0, 0, 480, 270);
+      grad.addColorStop(0, '#FCE7F3');
+      grad.addColorStop(0.5, '#FBCFE8');
+      grad.addColorStop(1, '#F9A8D4');
+      ctx.fillStyle = grad;
+      ctx.fillRect(0, 0, 480, 270);
+
+      ctx.fillStyle = '#BE185D';
+      ctx.font = 'bold 26px Georgia, serif';
+      ctx.textAlign = 'center';
+      ctx.fillText('Emmy🌟 Studio', 240, 128);
+
+      ctx.fillStyle = '#831843';
+      ctx.font = '15px sans-serif';
+      const shortLabel = (labelText || 'Neues Video').slice(0, 32);
+      ctx.fillText(shortLabel, 240, 160);
+      return canvas.toDataURL('image/jpeg', 0.85);
+    }
+
+    async function handleVideoUploadSubmit(event) {
+      event.preventDefault();
+      const fileInput = document.getElementById('videoFileInput');
+      const file = fileInput.files[0];
+
+      if (!file) {
+        showToast('Bitte wähle zuerst ein Video aus deiner Mediathek aus.', 'error');
+        return;
+      }
+
+      const submitBtn = document.getElementById('uploadSubmitBtn');
+      submitBtn.disabled = true;
+      submitBtn.innerHTML = '<span>Speichere im Studio...</span>';
+
+      try {
+        const videoId = 'vid_' + Date.now();
+        const title = document.getElementById('uploadTitle').value.trim();
+        const description = document.getElementById('uploadDescription').value.trim();
+        const platform = document.getElementById('uploadPlatform').value;
+        const category = document.getElementById('uploadCategory').value;
+        const mood = document.querySelector('input[name="uploadMood"]:checked')?.value || 'excited';
+
+        // Realistic initial simulation numbers (boosted if posted on Both platforms)
+        const platformMultiplier = platform === 'Beide' ? 1.65 : 1.0;
+        const initialViews = Math.floor((Math.random() * 480 + 190) * platformMultiplier);
+        const initialLikes = Math.floor(initialViews * (Math.random() * 0.14 + 0.11));
+        const newSubsGained = Math.floor((Math.random() * 18 + 7) * platformMultiplier);
+
+        const videoMeta = {
+          id: videoId,
+          title,
+          description,
+          platform,
+          category,
+          mood,
+          thumbnail: pendingUploadThumbDataUrl || createGradientCoverDataUrl(title),
+          duration: pendingUploadDuration || '0:45',
+          fileSize: file.size,
+          fileType: file.type || 'video/mp4',
+          views: initialViews,
+          likes: initialLikes,
+          favorite: false,
+          createdAt: Date.now()
+        };
+
+        // 1. Store Raw Video Blob in IndexedDB
+        await dbPut('videoBlobs', { id: videoId, blob: file });
+
+        // 2. Store Video Metadata
+        await dbPut('videos', videoMeta);
+        appState.videos.unshift(videoMeta);
+
+        // 3. Generate 5-6 authentic fictional comments
+        const newComments = generateCommentsForVideo(videoMeta, 5);
+        for (const c of newComments) {
+          await dbPut('comments', c);
+          appState.comments.unshift(c);
+        }
+
+        // 4. Update Subscribers & Channel History
+        appState.settings.subscribers += newSubsGained;
+        recordTodayHistorySnapshot(initialViews, newSubsGained);
+        await dbPut('meta', { key: 'settings', value: appState.settings });
+
+        closeUploadModal();
+        updateStorageEstimate();
+        renderAllViews();
+        showToast(`„${title}“ gespeichert! +${initialViews} Aufrufe & +${newSubsGained} Abonnenten 🎉`, 'success');
+      } catch (err) {
+        console.error('Upload save failed:', err);
+        if (err && err.name === 'QuotaExceededError') {
+          showToast('Speicherlimit erreicht! Dein iPhone-Browser-Speicher ist voll. Bitte lösche ältere Videos.', 'error');
+        } else {
+          showToast('Das Video konnte nicht gespeichert werden. Bitte versuche eine kleinere Videodatei.', 'error');
+        }
+      } finally {
+        submitBtn.disabled = false;
+        submitBtn.innerHTML = '<i data-lucide="check" class="w-4 h-4"></i><span>Im Studio speichern</span>';
+        lucide.createIcons();
+      }
+    }
+
+    // ==================== COMMUNITY & SIMULATION ENGINE ====================
+    function generateCommentsForVideo(video, count = 5) {
+      const moodPool = COMMENT_TEMPLATES[video.mood] || COMMENT_TEMPLATES.positive;
+      const catPool = COMMENT_TEMPLATES.categorySpecific[video.category] || [];
+      const combinedPool = [...moodPool, ...catPool];
+
+      const shuffledViewers = [...FICTIONAL_VIEWERS].sort(() => 0.5 - Math.random());
+      const shuffledTexts = [...combinedPool].sort(() => 0.5 - Math.random());
+
+      const generated = [];
+      for (let i = 0; i < count; i++) {
+        const viewer = shuffledViewers[i % shuffledViewers.length];
+        const text = shuffledTexts[i % shuffledTexts.length];
+        generated.push({
+          id: 'com_' + Date.now() + '_' + Math.random().toString(36).slice(2, 7),
+          videoId: video.id,
+          videoTitle: video.title,
+          author: viewer.name,
+          handle: viewer.handle,
+          badge: viewer.badge,
+          avatarColor: viewer.color,
+          text,
+          likes: Math.floor(Math.random() * 24) + 1,
+          heartedByCreator: false,
+          creatorReply: '',
+          createdAt: Date.now() - i * 180000
+        });
+      }
+      return generated;
+    }
+
+    async function simulateNewDay() {
+      let totalNewViews = 0;
+      let totalNewLikes = 0;
+
+      if (appState.videos.length > 0) {
+        for (const vid of appState.videos) {
+          const mult = vid.platform === 'Beide' ? 1.4 : 1.0;
+          const addViews = Math.floor((Math.random() * 260 + 65) * mult);
+          const addLikes = Math.floor(addViews * (Math.random() * 0.13 + 0.09));
+          vid.views += addViews;
+          vid.likes += addLikes;
+          totalNewViews += addViews;
+          totalNewLikes += addLikes;
+          await dbPut('videos', vid);
+        }
+
+        // Add 2 fresh comments to a random recent video
+        const targetVideo = appState.videos[Math.floor(Math.random() * Math.min(3, appState.videos.length))];
+        const freshComments = generateCommentsForVideo(targetVideo, 2);
+        for (const c of freshComments) {
+          await dbPut('comments', c);
+          appState.comments.unshift(c);
+        }
+      } else {
+        totalNewViews = Math.floor(Math.random() * 80) + 25;
+      }
+
+      const newSubs = Math.floor(Math.random() * 14) + 4;
+      appState.settings.subscribers += newSubs;
+      recordTodayHistorySnapshot(totalNewViews, newSubs);
+      await dbPut('meta', { key: 'settings', value: appState.settings });
+
+      renderAllViews();
+      showToast(`Neuer Tag simuliert: +${totalNewViews.toLocaleString('de-DE')} Aufrufe, +${totalNewLikes} Likes & +${newSubs} Abonnenten ✨`, 'success');
+    }
+
+    async function generateFreshCommunityWave() {
+      if (appState.videos.length === 0) {
+        showToast('Lade zuerst ein Video hoch, damit Zuschauer kommentieren können 💕', 'info');
+        return;
+      }
+      const target = appState.videos[Math.floor(Math.random() * appState.videos.length)];
+      const newComs = generateCommentsForVideo(target, 3);
+      for (const c of newComs) {
+        await dbPut('comments', c);
+        appState.comments.unshift(c);
+      }
+      renderAllViews();
+      showToast(`3 neue Kommentare zu „${target.title}“ eingetroffen 💬`, 'success');
+    }
+
+    function recordTodayHistorySnapshot(addedViews, addedSubs) {
+      const todayLabel = new Date().toLocaleDateString('de-DE', { day: '2-digit', month: '2-digit' });
+      const hist = appState.settings.history || [];
+      const totalViews = getTotalViews();
+      const totalSubs = appState.settings.subscribers;
+
+      if (hist.length > 0 && hist[hist.length - 1].date === todayLabel) {
+        hist[hist.length - 1].views = totalViews;
+        hist[hist.length - 1].subs = totalSubs;
+      } else {
+        hist.push({ date: todayLabel, views: totalViews, subs: totalSubs });
+        if (hist.length > 14) hist.shift();
+      }
+      appState.settings.history = hist;
+    }
+
+    // ==================== VIDEO DETAIL MODAL & PLAYBACK ====================
+    async function openVideoDetail(videoId) {
+      const video = appState.videos.find(v => v.id === videoId);
+      if (!video) return;
+
+      activeDetailVideoId = videoId;
+      document.getElementById('editVideoForm').classList.add('hidden');
+
+      document.getElementById('detailPlatformBadge').textContent = video.platform === 'Beide' ? 'YouTube & TikTok' : video.platform;
+      document.getElementById('detailModalTitle').textContent = video.title;
+      document.getElementById('detailCategoryTag').textContent = video.category;
+      document.getElementById('detailDateText').textContent = 'Hochgeladen am ' + formatDate(video.createdAt);
+      document.getElementById('detailDescriptionText').textContent = video.description || 'Keine Beschreibung hinterlegt.';
+      document.getElementById('detailViewsCount').textContent = video.views.toLocaleString('de-DE');
+      document.getElementById('detailLikesCount').textContent = video.likes.toLocaleString('de-DE');
+
+      const vidComments = appState.comments.filter(c => c.videoId === videoId);
+      document.getElementById('detailCommentsCount').textContent = vidComments.length;
+
+      updateDetailFavoriteIcon(video.favorite);
+
+      // Load Video Blob from IndexedDB for Safari playback
+      const player = document.getElementById('detailVideoPlayer');
+      const fallback = document.getElementById('detailVideoMissingFallback');
+
+      if (activeVideoObjectUrl) {
+        try { URL.revokeObjectURL(activeVideoObjectUrl); } catch (e) {}
+        activeVideoObjectUrl = null;
+      }
+
+      try {
+        const blobRecord = await dbGetById('videoBlobs', videoId);
+        if (blobRecord && blobRecord.blob) {
+          activeVideoObjectUrl = URL.createObjectURL(blobRecord.blob);
+          player.src = activeVideoObjectUrl;
+          player.classList.remove('hidden');
+          fallback.classList.add('hidden');
+        } else {
+          player.pause();
+          player.removeAttribute('src');
+          player.classList.add('hidden');
+          fallback.classList.remove('hidden');
+        }
+      } catch (err) {
+        console.error('Error loading video blob:', err);
+        player.classList.add('hidden');
+        fallback.classList.remove('hidden');
+      }
+
+      renderDetailCommentsList(videoId);
+
+      const modal = document.getElementById('videoDetailModal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+      lucide.createIcons();
+    }
+
+    function closeVideoDetailModal() {
+      const player = document.getElementById('detailVideoPlayer');
+      if (player) {
+        player.pause();
+        player.removeAttribute('src');
+        player.load();
+      }
+      if (activeVideoObjectUrl) {
+        try { URL.revokeObjectURL(activeVideoObjectUrl); } catch (e) {}
+        activeVideoObjectUrl = null;
+      }
+      activeDetailVideoId = null;
+
+      const modal = document.getElementById('videoDetailModal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function updateDetailFavoriteIcon(isFav) {
+      const btn = document.getElementById('detailFavoriteBtn');
+      if (isFav) {
+        btn.classList.add('text-amber-500', 'bg-amber-50');
+        btn.classList.remove('text-gray-500');
+      } else {
+        btn.classList.remove('text-amber-500', 'bg-amber-50');
+        btn.classList.add('text-gray-500');
+      }
+    }
+
+    async function toggleCurrentVideoFavorite() {
+      if (!activeDetailVideoId) return;
+      const vid = appState.videos.find(v => v.id === activeDetailVideoId);
+      if (!vid) return;
+      vid.favorite = !vid.favorite;
+      await dbPut('videos', vid);
+      updateDetailFavoriteIcon(vid.favorite);
+      renderAllViews();
+      showToast(vid.favorite ? 'Zu Favoriten hinzugefügt ⭐' : 'Aus Favoriten entfernt', 'info');
+    }
+
+    async function toggleVideoFavoriteQuick(event, videoId) {
+      event.stopPropagation();
+      const vid = appState.videos.find(v => v.id === videoId);
+      if (!vid) return;
+      vid.favorite = !vid.favorite;
+      await dbPut('videos', vid);
+      renderAllViews();
+    }
+
+    function toggleEditVideoForm() {
+      const form = document.getElementById('editVideoForm');
+      const vid = appState.videos.find(v => v.id === activeDetailVideoId);
+      if (!vid) return;
+
+      if (form.classList.contains('hidden')) {
+        document.getElementById('editVideoTitle').value = vid.title;
+        document.getElementById('editVideoDesc').value = vid.description || '';
+        document.getElementById('editVideoPlatform').value = vid.platform;
+        document.getElementById('editVideoCategory').value = vid.category;
+        form.classList.remove('hidden');
+      } else {
+        form.classList.add('hidden');
+      }
+    }
+
+    async function saveVideoEdits(event) {
+      event.preventDefault();
+      const vid = appState.videos.find(v => v.id === activeDetailVideoId);
+      if (!vid) return;
+
+      vid.title = document.getElementById('editVideoTitle').value.trim();
+      vid.description = document.getElementById('editVideoDesc').value.trim();
+      vid.platform = document.getElementById('editVideoPlatform').value;
+      vid.category = document.getElementById('editVideoCategory').value;
+
+      await dbPut('videos', vid);
+
+      // Update title reference in comments
+      for (const c of appState.comments) {
+        if (c.videoId === vid.id) {
+          c.videoTitle = vid.title;
+          await dbPut('comments', c);
+        }
+      }
+
+      document.getElementById('editVideoForm').classList.add('hidden');
+      document.getElementById('detailModalTitle').textContent = vid.title;
+      document.getElementById('detailPlatformBadge').textContent = vid.platform === 'Beide' ? 'YouTube & TikTok' : vid.platform;
+      document.getElementById('detailCategoryTag').textContent = vid.category;
+      document.getElementById('detailDescriptionText').textContent = vid.description || 'Keine Beschreibung hinterlegt.';
+
+      renderAllViews();
+      showToast('Video-Details aktualisiert ✨', 'success');
+    }
+
+    async function boostCurrentVideoEngagement() {
+      const vid = appState.videos.find(v => v.id === activeDetailVideoId);
+      if (!vid) return;
+
+      const extraViews = Math.floor(Math.random() * 340) + 120;
+      const extraLikes = Math.floor(extraViews * 0.14);
+      vid.views += extraViews;
+      vid.likes += extraLikes;
+      await dbPut('videos', vid);
+
+      const extraComments = generateCommentsForVideo(vid, 2);
+      for (const c of extraComments) {
+        await dbPut('comments', c);
+        appState.comments.unshift(c);
+      }
+
+      appState.settings.subscribers += Math.floor(Math.random() * 8) + 3;
+      recordTodayHistorySnapshot(extraViews, 5);
+      await dbPut('meta', { key: 'settings', value: appState.settings });
+
+      document.getElementById('detailViewsCount').textContent = vid.views.toLocaleString('de-DE');
+      document.getElementById('detailLikesCount').textContent = vid.likes.toLocaleString('de-DE');
+      document.getElementById('detailCommentsCount').textContent = appState.comments.filter(c => c.videoId === vid.id).length;
+
+      renderDetailCommentsList(vid.id);
+      renderAllViews();
+      showToast(`+${extraViews} Aufrufe & 2 neue Kommentare simuliert!`, 'success');
+    }
+
+    function confirmDeleteCurrentVideo() {
+      const vid = appState.videos.find(v => v.id === activeDetailVideoId);
+      if (!vid) return;
+      openConfirmModal(
+        'Video wirklich löschen?',
+        `Möchtest du „${vid.title}“ und die dazugehörige Videodatei dauerhaft aus deinem Studio entfernen?`,
+        async () => {
+          const targetId = vid.id;
+          closeVideoDetailModal();
+          await dbDelete('videos', targetId);
+          await dbDelete('videoBlobs', targetId);
+          appState.videos = appState.videos.filter(v => v.id !== targetId);
+
+          // Delete associated comments
+          const toDeleteComments = appState.comments.filter(c => c.videoId === targetId);
+          for (const c of toDeleteComments) {
+            await dbDelete('comments', c.id);
+          }
+          appState.comments = appState.comments.filter(c => c.videoId !== targetId);
+
+          updateStorageEstimate();
+          renderAllViews();
+          showToast('Video und Speicherplatz wurden freigegeben.', 'info');
+        }
+      );
+    }
+
+    // ==================== COMMENT ACTIONS ====================
+    async function toggleHeartComment(commentId) {
+      const com = appState.comments.find(c => c.id === commentId);
+      if (!com) return;
+      com.heartedByCreator = !com.heartedByCreator;
+      await dbPut('comments', com);
+      renderAllViews();
+      if (activeDetailVideoId) renderDetailCommentsList(activeDetailVideoId);
+    }
+
+    async function submitCreatorReply(event, commentId) {
+      event.preventDefault();
+      const input = document.getElementById('replyInput_' + commentId);
+      if (!input) return;
+      const text = input.value.trim();
+      if (!text) return;
+
+      const com = appState.comments.find(c => c.id === commentId);
+      if (!com) return;
+      com.creatorReply = text;
+      await dbPut('comments', com);
+      renderAllViews();
+      if (activeDetailVideoId) renderDetailCommentsList(activeDetailVideoId);
+      showToast('Antwort als Emmy🌟 gespeichert 💕', 'success');
+    }
+
+    async function deleteComment(commentId) {
+      await dbDelete('comments', commentId);
+      appState.comments = appState.comments.filter(c => c.id !== commentId);
+      renderAllViews();
+      if (activeDetailVideoId) renderDetailCommentsList(activeDetailVideoId);
+      showToast('Kommentar gelöscht.', 'info');
+    }
+
+    // ==================== WISHES & CREATOR IDEAS ====================
+    async function updateWishStatus(wishId, newStatus) {
+      const wish = appState.wishes.find(w => w.id === wishId);
+      if (!wish) return;
+      wish.status = newStatus;
+      await dbPut('wishes', wish);
+      renderAllViews();
+      const labels = {
+        planned: 'Video-Wunsch als geplant markiert ✨',
+        done: 'Als umgesetzt markiert! Super Emmy 🎉',
+        rejected: 'Wunsch ausgeblendet'
+      };
+      showToast(labels[newStatus] || 'Status aktualisiert', 'success');
+    }
+
+    async function generateMoreWishes() {
+      const unused = INITIAL_WISHES_POOL.filter(
+        poolItem => !appState.wishes.some(w => w.text === poolItem.text)
+      );
+      const source = unused.length > 0 ? unused : INITIAL_WISHES_POOL;
+      const pick = source[Math.floor(Math.random() * source.length)];
+      const viewer = FICTIONAL_VIEWERS[Math.floor(Math.random() * FICTIONAL_VIEWERS.length)];
+
+      const newWish = {
+        id: 'wish_' + Date.now(),
+        author: viewer.name,
+        text: pick.text,
+        category: pick.category,
+        votes: Math.floor(Math.random() * 55) + 18,
+        status: 'open',
+        createdAt: Date.now()
+      };
+      appState.wishes.unshift(newWish);
+      await dbPut('wishes', newWish);
+      renderAllViews();
+      showToast(`Neuer Video-Wunsch von ${viewer.name} eingetroffen!`, 'success');
+    }
+
+    async function addCreatorIdea() {
+      const titleInput = document.getElementById('newIdeaTitle');
+      const catSelect = document.getElementById('newIdeaCategory');
+      const title = titleInput.value.trim();
+      if (!title) return;
+
+      const idea = {
+        id: 'idea_' + Date.now(),
+        title,
+        category: catSelect.value,
+        done: false,
+        createdAt: Date.now()
+      };
+      appState.ideas.unshift(idea);
+      await dbPut('ideas', idea);
+      titleInput.value = '';
+      renderWishesView();
+      showToast('Video-Idee im Notizbuch gespeichert ✨', 'success');
+    }
+
+    async function toggleIdeaDone(ideaId) {
+      const idea = appState.ideas.find(i => i.id === ideaId);
+      if (!idea) return;
+      idea.done = !idea.done;
+      await dbPut('ideas', idea);
+      renderWishesView();
+    }
+
+    async function deleteCreatorIdea(ideaId) {
+      await dbDelete('ideas', ideaId);
+      appState.ideas = appState.ideas.filter(i => i.id !== ideaId);
+      renderWishesView();
+    }
+
+    // ==================== SETTINGS, THEME & BACKUP ====================
+    function applyTheme(themeName) {
+      document.body.classList.remove('theme-peach', 'theme-lavender');
+      if (themeName === 'peach') document.body.classList.add('theme-peach');
+      if (themeName === 'lavender') document.body.classList.add('theme-lavender');
+    }
+
+    async function setStudioTheme(themeName) {
+      appState.settings.theme = themeName;
+      applyTheme(themeName);
+      await dbPut('meta', { key: 'settings', value: appState.settings });
+      renderAllViews();
+      showToast('Studio-Farbwelt angepasst 🌸', 'success');
+    }
+
+    async function saveStudioSettings() {
+      const nameVal = document.getElementById('settingChannelName').value.trim() || 'Emmy🌟';
+      const bioVal = document.getElementById('settingChannelBio').value.trim();
+      const pinVal = document.getElementById('settingPinInput').value.trim();
+
+      if (pinVal && !/^\d{4}$/.test(pinVal)) {
+        showToast('Der Studio-PIN muss aus genau 4 Ziffern bestehen (oder leer bleiben).', 'error');
+        return;
+      }
+
+      appState.settings.channelName = nameVal;
+      appState.settings.channelBio = bioVal;
+      appState.settings.pin = pinVal;
+
+      await dbPut('meta', { key: 'settings', value: appState.settings });
+
+      const lockBtn = document.getElementById('headerLockBtn');
+      if (pinVal.length === 4) {
+        lockBtn.classList.remove('hidden');
+      } else {
+        lockBtn.classList.add('hidden');
+      }
+
+      renderAllViews();
+      showToast('Kanal-Einstellungen gespeichert ✨', 'success');
+    }
+
+    async function updateStorageEstimate() {
+      try {
+        if (navigator.storage && navigator.storage.estimate) {
+          const est = await navigator.storage.estimate();
+          const usedMB = ((est.usage || 0) / (1024 * 1024)).toFixed(1);
+          const quotaMB = ((est.quota || 1) / (1024 * 1024)).toFixed(0);
+          const pct = Math.min(100, Math.max(4, Math.round(((est.usage || 0) / (est.quota || 1)) * 100)));
+
+          document.getElementById('sidebarStorageText').textContent = `${usedMB} MB genutzt`;
+          document.getElementById('sidebarStorageBar').style.width = pct + '%';
+          document.getElementById('detailedStorageText').textContent = `${usedMB} MB von ca. ${quotaMB} MB verfügbar (${pct}%)`;
+          document.getElementById('detailedStorageBar').style.width = pct + '%';
+
+          if (pct > 80) {
+            document.getElementById('storageWarningMessage').innerHTML =
+              '<strong class="text-rose-600">Achtung:</strong> Dein Browser-Speicher ist fast voll. Lösche ggf. ältere Videos, damit Safari keine Daten bereinigt.';
+          }
+        }
+      } catch (e) {
+        document.getElementById('sidebarStorageText').textContent = 'Lokal aktiv';
+      }
+    }
+
+    function exportStudioBackup() {
+      const backupPayload = {
+        exportedAt: new Date().toISOString(),
+        app: 'Emmy Creator Studio',
+        settings: appState.settings,
+        videosMeta: appState.videos,
+        comments: appState.comments,
+        wishes: appState.wishes,
+        ideas: appState.ideas
+      };
+      const blob = new Blob([JSON.stringify(backupPayload, null, 2)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `Emmy-Creator-Studio-Backup-${new Date().toISOString().slice(0, 10)}.json`;
+      a.click();
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+      showToast('Studio-Backup (JSON) heruntergeladen ✨', 'success');
+    }
+
+    function importStudioBackup(event) {
+      const file = event.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = async (e) => {
+        try {
+          const data = JSON.parse(e.target.result);
+          if (data.settings) {
+            appState.settings = { ...appState.settings, ...data.settings };
+            await dbPut('meta', { key: 'settings', value: appState.settings });
+          }
+          if (Array.isArray(data.comments)) {
+            for (const c of data.comments) await dbPut('comments', c);
+            appState.comments = await dbGetAll('comments');
+          }
+          if (Array.isArray(data.wishes)) {
+            for (const w of data.wishes) await dbPut('wishes', w);
+            appState.wishes = await dbGetAll('wishes');
+          }
+          if (Array.isArray(data.ideas)) {
+            for (const i of data.ideas) await dbPut('ideas', i);
+            appState.ideas = await dbGetAll('ideas');
+          }
+          renderAllViews();
+          showToast('Backup erfolgreich wiederhergestellt!', 'success');
+        } catch (err) {
+          showToast('Ungültige Backup-Datei.', 'error');
+        }
+      };
+      reader.readAsText(file);
+    }
+
+    async function resetAllStudioData() {
+      const stores = ['videos', 'videoBlobs', 'comments', 'wishes', 'ideas', 'meta'];
+      for (const s of stores) {
+        const tx = db.transaction(s, 'readwrite');
+        tx.objectStore(s).clear();
+      }
+      appState.videos = [];
+      appState.comments = [];
+      appState.wishes = [];
+      appState.ideas = [];
+      appState.settings.subscribers = 100;
+      appState.settings.history = generateInitialHistory();
+      await dbPut('meta', { key: 'settings', value: appState.settings });
+      updateStorageEstimate();
+      renderAllViews();
+      showToast('Alle Studio-Daten wurden zurückgesetzt.', 'info');
+    }
+
+    // ==================== RENDERING ENGINE ====================
+    function getTotalViews() {
+      return appState.videos.reduce((sum, v) => sum + (v.views || 0), 0);
+    }
+
+    function getTotalLikes() {
+      return appState.videos.reduce((sum, v) => sum + (v.likes || 0), 0);
+    }
+
+    function renderAllViews() {
+      const chName = appState.settings.channelName || 'Emmy🌟';
+      document.getElementById('sidebarChannelName').textContent = chName;
+      document.getElementById('mobileChannelName').textContent = `${chName} · Privates Studio`;
+      document.getElementById('navVideoCount').textContent = appState.videos.length;
+      document.getElementById('navCommentCount').textContent = appState.comments.length;
+      document.getElementById('navWishCount').textContent = appState.wishes.filter(w => w.status === 'open').length;
+
+      renderDashboardView();
+      renderVideosLibrary();
+      renderCommunityView();
+      renderWishesView();
+      renderAnalyticsView();
+      renderStudioMilestonesAndSettings();
+      lucide.createIcons();
+    }
+
+    function renderDashboardView() {
+      const chName = appState.settings.channelName || 'Emmy🌟';
+      const hour = new Date().getHours();
+      let greeting = 'Willkommen zurück';
+      if (hour < 11) greeting = 'Guten Morgen';
+      else if (hour < 18) greeting = 'Schönen Nachmittag';
+      else greeting = 'Guten Abend';
+
+      document.getElementById('welcomeHeading').textContent = `${greeting}, ${chName}`;
+      document.getElementById('channelBioDisplay').textContent = appState.settings.channelBio;
+      document.getElementById('dashboardDateLabel').textContent = new Date().toLocaleDateString('de-DE', {
+        weekday: 'long', day: '2-digit', month: 'long'
+      });
+
+      const totalViews = getTotalViews();
+      const totalLikes = getTotalLikes();
+      const totalSubs = appState.settings.subscribers;
+      const likeRate = totalViews > 0 ? ((totalLikes / totalViews) * 100).toFixed(1) : '0.0';
+
+      document.getElementById('kpiSubscribers').textContent = totalSubs.toLocaleString('de-DE');
+      document.getElementById('kpiViews').textContent = totalViews.toLocaleString('de-DE');
+      document.getElementById('kpiLikes').textContent = totalLikes.toLocaleString('de-DE');
+      document.getElementById('kpiVideos').textContent = appState.videos.length;
+
+      const hist = appState.settings.history || [];
+      const prevSub = hist.length > 1 ? hist[hist.length - 2].subs : totalSubs;
+      const prevView = hist.length > 1 ? hist[hist.length - 2].views : totalViews;
+      document.getElementById('kpiSubsTrend').textContent = `+${Math.max(0, totalSubs - prevSub)} aktuell`;
+      document.getElementById('kpiViewsTrend').textContent = `+${Math.max(0, totalViews - prevView)} aktuell`;
+      document.getElementById('kpiLikesRate').textContent = `${likeRate} % Quote`;
+      document.getElementById('kpiCommentsBadge').textContent = `${appState.comments.length} Kommentare`;
+
+      // Render Growth SVG Chart
+      renderSvgLineChart('dashboardChartContainer', currentChartMetric);
+
+      // Render Compact Wishes on Dashboard
+      const dashWishesEl = document.getElementById('dashboardWishesList');
+      const openWishes = appState.wishes.filter(w => w.status === 'open').slice(0, 3);
+      if (openWishes.length === 0) {
+        dashWishesEl.innerHTML = `<p class="text-xs text-gray-500 py-4 text-center">Alle aktuellen Wünsche wurden bearbeitet ✨</p>`;
+      } else {
+        dashWishesEl.innerHTML = openWishes.map(w => `
+          <div class="p-3 rounded-2xl bg-pink-50/60 border accent-border space-y-1">
+            <div class="flex items-center justify-between text-[11px]">
+              <span class="font-bold accent-text">${escapeHtml(w.author)}</span>
+              <span class="text-gray-500">${w.votes} Stimmen</span>
+            </div>
+            <p class="text-xs font-medium text-ink line-clamp-2">„${escapeHtml(w.text)}“</p>
+          </div>
+        `).join('');
+      }
+
+      // Milestone progress bar on dashboard
+      const nextTarget = totalSubs < 250 ? 250 : totalSubs < 500 ? 500 : totalSubs < 1000 ? 1000 : 5000;
+      const pct = Math.min(100, Math.round((totalSubs / nextTarget) * 100));
+      document.getElementById('dashMilestoneLabel').textContent = `${totalSubs} / ${nextTarget} Abonnenten`;
+      document.getElementById('dashMilestoneBar').style.width = pct + '%';
+
+      // Recent Uploads
+      const recentEl = document.getElementById('dashboardRecentVideos');
+      const recentVideos = appState.videos.slice(0, 3);
+      if (recentVideos.length === 0) {
+        recentEl.innerHTML = `
+          <div class="col-span-full studio-card p-8 text-center space-y-3 border-dashed">
+            <div class="w-14 h-14 mx-auto rounded-2xl accent-soft-bg accent-text flex items-center justify-center text-2xl">🎬</div>
+            <h4 class="font-bold text-base text-ink">Noch keine Videos hochgeladen</h4>
+            <p class="text-xs text-gray-500 max-w-md mx-auto">Wähle ein echtes Video aus deiner iPhone-Mediathek aus, um deine private Creator-Simulation zu starten.</p>
+            <button onclick="openUploadModal()" class="px-5 py-2.5 rounded-2xl accent-bg text-white text-xs font-semibold shadow-soft">
+              Erstes Video hochladen ✨
+            </button>
+          </div>
+        `;
+      } else {
+        recentEl.innerHTML = recentVideos.map(v => createVideoCardHtml(v)).join('');
+      }
+    }
+
+    function setChartMetric(metric) {
+      currentChartMetric = metric;
+      const btnViews = document.getElementById('chartBtnViews');
+      const btnSubs = document.getElementById('chartBtnSubs');
+      if (metric === 'views') {
+        btnViews.classList.add('accent-bg', 'text-white');
+        btnViews.classList.remove('text-gray-600');
+        btnSubs.classList.remove('accent-bg', 'text-white');
+        btnSubs.classList.add('text-gray-600');
+      } else {
+        btnSubs.classList.add('accent-bg', 'text-white');
+        btnSubs.classList.remove('text-gray-600');
+        btnViews.classList.remove('accent-bg', 'text-white');
+        btnViews.classList.add('text-gray-600');
+      }
+      renderSvgLineChart('dashboardChartContainer', metric);
+    }
+
+    function renderSvgLineChart(containerId, metric) {
+      const container = document.getElementById(containerId);
+      if (!container) return;
+      const hist = appState.settings.history || [];
+      if (hist.length === 0) return;
+
+      const values = hist.map(h => metric === 'subs' ? h.subs : h.views);
+      const labels = hist.map(h => h.date);
+      const maxVal = Math.max(...values, 10);
+      const minVal = Math.min(...values, 0);
+      const range = Math.max(maxVal - minVal, 1);
+
+      const width = 600;
+      const height = 210;
+      const padX = 36;
+      const padTop = 22;
+      const padBottom = 32;
+      const plotW = width - padX * 2;
+      const plotH = height - padTop - padBottom;
+
+      const points = values.map((val, idx) => {
+        const x = padX + (values.length === 1 ? plotW / 2 : (idx / (values.length - 1)) * plotW);
+        const y = padTop + plotH - ((val - minVal) / range) * plotH;
+        return { x, y, val, label: labels[idx] };
+      });
+
+      const polylinePoints = points.map(p => `${p.x},${p.y}`).join(' ');
+      const areaPoints = `${points[0].x},${padTop + plotH} ${polylinePoints} ${points[points.length - 1].x},${padTop + plotH}`;
+
+      const accentColor = getComputedStyle(document.body).getPropertyValue('--accent-primary').trim() || '#E11D74';
+
+      container.innerHTML = `
+        <svg viewBox="0 0 ${width} ${height}" class="w-full h-full overflow-visible">
+          <defs>
+            <linearGradient id="grad_${containerId}" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="${accentColor}" stop-opacity="0.26" />
+              <stop offset="100%" stop-color="${accentColor}" stop-opacity="0.0" />
+            </linearGradient>
+          </defs>
+          <!-- Horizontal Guide Lines -->
+          <line x1="${padX}" y1="${padTop}" x2="${width - padX}" y2="${padTop}" stroke="#FCE7F3" stroke-dasharray="4" />
+          <line x1="${padX}" y1="${padTop + plotH / 2}" x2="${width - padX}" y2="${padTop + plotH / 2}" stroke="#FCE7F3" stroke-dasharray="4" />
+          <line x1="${padX}" y1="${padTop + plotH}" x2="${width - padX}" y2="${padTop + plotH}" stroke="#FBCFE8" />
+
+          <!-- Area Fill -->
+          <polygon points="${areaPoints}" fill="url(#grad_${containerId})" />
+
+          <!-- Line -->
+          <polyline fill="none" stroke="${accentColor}" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" points="${polylinePoints}" />
+
+          <!-- Dots & Labels -->
+          ${points.map(p => `
+            <circle cx="${p.x}" cy="${p.y}" r="4.5" fill="#FFFFFF" stroke="${accentColor}" stroke-width="3" />
+            <text x="${p.x}" y="${p.y - 10}" text-anchor="middle" font-size="11" font-weight="700" fill="#1F1926">${p.val.toLocaleString('de-DE')}</text>
+            <text x="${p.x}" y="${height - 8}" text-anchor="middle" font-size="11" fill="#6B7280">${p.label}</text>
+          `).join('')}
+        </svg>
+      `;
+    }
+
+    // ==================== VIDEO LIBRARY RENDERING ====================
+    function setCategoryFilter(cat) {
+      currentCategoryFilter = cat;
+      document.querySelectorAll('.cat-pill').forEach(btn => {
+        if (btn.dataset.cat === cat) {
+          btn.classList.add('accent-bg', 'text-white');
+          btn.classList.remove('bg-pink-50', 'text-gray-700');
+        } else {
+          btn.classList.remove('accent-bg', 'text-white');
+          btn.classList.add('bg-pink-50', 'text-gray-700');
+        }
+      });
+      renderVideosLibrary();
+    }
+
+    function renderVideosLibrary() {
+      const grid = document.getElementById('videosLibraryGrid');
+      if (!grid) return;
+
+      const query = (document.getElementById('videoSearchInput')?.value || '').toLowerCase().trim();
+      const platform = document.getElementById('videoPlatformFilter')?.value || 'all';
+      const sortBy = document.getElementById('videoSortSelect')?.value || 'newest';
+
+      let filtered = appState.videos.filter(v => {
+        const matchesQuery = !query || v.title.toLowerCase().includes(query) || (v.description || '').toLowerCase().includes(query);
+        const matchesPlatform = platform === 'all' || v.platform === platform;
+        const matchesCat =
+          currentCategoryFilter === 'all' ||
+          (currentCategoryFilter === 'favorites' && v.favorite) ||
+          v.category === currentCategoryFilter;
+        return matchesQuery && matchesPlatform && matchesCat;
+      });
+
+      filtered.sort((a, b) => {
+        if (sortBy === 'views') return b.views - a.views;
+        if (sortBy === 'likes') return b.likes - a.likes;
+        if (sortBy === 'comments') {
+          const ca = appState.comments.filter(c => c.videoId === a.id).length;
+          const cb = appState.comments.filter(c => c.videoId === b.id).length;
+          return cb - ca;
+        }
+        return b.createdAt - a.createdAt;
+      });
+
+      if (filtered.length === 0) {
+        grid.innerHTML = `
+          <div class="col-span-full studio-card p-10 text-center space-y-3">
+            <p class="text-3xl">🎀</p>
+            <h4 class="font-bold text-base text-ink">Keine passenden Videos gefunden</h4>
+            <p class="text-xs text-gray-500">Passe deine Filter an oder lade ein neues Video von deinem iPhone hoch.</p>
+          </div>
+        `;
+        return;
+      }
+
+      grid.innerHTML = filtered.map(v => createVideoCardHtml(v)).join('');
+      lucide.createIcons();
+    }
+
+    function createVideoCardHtml(video) {
+      const commentCount = appState.comments.filter(c => c.videoId === video.id).length;
+      const platformLabel = video.platform === 'Beide' ? 'YT & TikTok' : video.platform;
+
+      return `
+        <article onclick="openVideoDetail('${video.id}')" class="studio-card studio-card-hover overflow-hidden cursor-pointer flex flex-col justify-between group">
+          <div>
+            <!-- Thumbnail -->
+            <div class="relative aspect-video bg-pink-100 overflow-hidden">
+              <img src="${video.thumbnail}" alt="${escapeHtml(video.title)}" class="w-full h-full object-cover group-hover:scale-105 transition duration-300" />
+              <div class="absolute inset-0 bg-gradient-to-t from-black/45 via-transparent to-transparent"></div>
+
+              <!-- Platform Badge -->
+              <span class="absolute top-2.5 left-2.5 px-2.5 py-1 rounded-full bg-white/95 backdrop-blur-xs text-[11px] font-bold accent-text shadow-xs">
+                ${platformLabel}
+              </span>
+
+              <!-- Favorite Star Button -->
+              <button type="button" onclick="toggleVideoFavoriteQuick(event, '${video.id}')" class="absolute top-2.5 right-2.5 w-8 h-8 rounded-full bg-white/90 flex items-center justify-center shadow-xs transition hover:scale-110">
+                <i data-lucide="star" class="w-4 h-4 ${video.favorite ? 'text-amber-500 fill-amber-400' : 'text-gray-400'}"></i>
+              </button>
+
+              <!-- Play Overlay Icon -->
+              <div class="absolute inset-0 flex items-center justify-center opacity-90 group-hover:opacity-100 transition">
+                <span class="w-11 h-11 rounded-full bg-white/90 accent-text flex items-center justify-center shadow-md">
+                  <i data-lucide="play" class="w-5 h-5 fill-current ml-0.5"></i>
+                </span>
+              </div>
+
+              <!-- Duration -->
+              <span class="absolute bottom-2 right-2.5 px-2 py-0.5 rounded-md bg-black/70 text-white text-[11px] font-semibold">
+                ${video.duration || '0:45'}
+              </span>
+            </div>
+
+            <!-- Card Body -->
+            <div class="p-4 space-y-2">
+              <div class="flex items-center justify-between text-[11px] text-gray-500">
+                <span class="px-2 py-0.5 rounded-md accent-soft-bg accent-text font-semibold">${video.category}</span>
+                <span>${formatDate(video.createdAt)}</span>
+              </div>
+              <h4 class="font-bold text-sm sm:text-base text-ink line-clamp-1 group-hover:text-pink-600 transition">
+                ${escapeHtml(video.title)}
+              </h4>
+            </div>
+          </div>
+
+          <!-- Stats Footer -->
+          <div class="px-4 py-3 bg-pink-50/40 border-t accent-border flex items-center justify-between text-xs font-semibold text-gray-600">
+            <span class="flex items-center gap-1" title="Aufrufe">
+              <i data-lucide="eye" class="w-3.5 h-3.5 accent-text"></i>
+              ${video.views.toLocaleString('de-DE')}
+            </span>
+            <span class="flex items-center gap-1" title="Likes">
+              <i data-lucide="heart" class="w-3.5 h-3.5 accent-text"></i>
+              ${video.likes.toLocaleString('de-DE')}
+            </span>
+            <span class="flex items-center gap-1" title="Kommentare">
+              <i data-lucide="message-circle" class="w-3.5 h-3.5 accent-text"></i>
+              ${commentCount}
+            </span>
+          </div>
+        </article>
+      `;
+    }
+
+    // ==================== COMMUNITY RENDERING ====================
+    function renderCommunityView() {
+      const videoSelect = document.getElementById('communityVideoFilter');
+      const currentVal = videoSelect.value;
+      videoSelect.innerHTML = `<option value="all">Alle Videos (${appState.comments.length} Kommentare)</option>` +
+        appState.videos.map(v => `<option value="${v.id}">${escapeHtml(v.title)}</option>`).join('');
+      if ([...videoSelect.options].some(o => o.value === currentVal)) {
+        videoSelect.value = currentVal;
+      }
+
+      // Top Fans Strip
+      const fansStrip = document.getElementById('topFansStrip');
+      fansStrip.innerHTML = FICTIONAL_VIEWERS.map(f => `
+        <div class="shrink-0 flex items-center gap-2.5 px-3.5 py-2 rounded-2xl bg-pink-50/60 border accent-border">
+          <div class="w-8 h-8 rounded-full ${f.color} flex items-center justify-center font-bold text-xs">
+            ${f.name.slice(0, 2)}
+          </div>
+          <div>
+            <p class="text-xs font-bold text-ink leading-tight">${f.name}</p>
+            <p class="text-[10px] text-gray-500">${f.badge}</p>
+          </div>
+        </div>
+      `).join('');
+
+      const filterVid = videoSelect.value;
+      const filterType = document.getElementById('communityTypeFilter').value;
+
+      const filtered = appState.comments.filter(c => {
+        const matchVid = filterVid === 'all' || c.videoId === filterVid;
+        const matchType =
+          filterType === 'all' ||
+          (filterType === 'unreplied' && !c.creatorReply) ||
+          (filterType === 'hearted' && c.heartedByCreator);
+        return matchVid && matchType;
+      });
+
+      const listEl = document.getElementById('communityCommentsList');
+      if (filtered.length === 0) {
+        listEl.innerHTML = `
+          <div class="studio-card p-8 text-center space-y-2">
+            <p class="text-2xl">💌</p>
+            <p class="font-bold text-sm text-ink">Noch keine Kommentare in dieser Ansicht</p>
+            <p class="text-xs text-gray-500">Lade ein Video hoch oder klicke oben auf „Neue Kommentare simulieren“.</p>
+          </div>
+        `;
+        return;
+      }
+
+      listEl.innerHTML = filtered.map(c => createCommentCardHtml(c, true)).join('');
+      lucide.createIcons();
+    }
+
+    function renderDetailCommentsList(videoId) {
+      const listEl = document.getElementById('detailCommentsList');
+      const vidComments = appState.comments.filter(c => c.videoId === videoId);
+      if (vidComments.length === 0) {
+        listEl.innerHTML = `<p class="text-xs text-gray-500 py-3">Noch keine Kommentare vorhanden.</p>`;
+        return;
+      }
+      listEl.innerHTML = vidComments.map(c => createCommentCardHtml(c, false)).join('');
+      lucide.createIcons();
+    }
+
+    function createCommentCardHtml(c, showVideoContext) {
+      return `
+        <div class="studio-card p-4 space-y-2.5">
+          <div class="flex items-start justify-between gap-3">
+            <div class="flex items-center gap-2.5">
+              <div class="w-9 h-9 rounded-full ${c.avatarColor || 'bg-pink-100 text-pink-700'} flex items-center justify-center font-bold text-xs shrink-0">
+                ${escapeHtml(c.author.slice(0, 2))}
+              </div>
+              <div>
+                <div class="flex flex-wrap items-center gap-1.5">
+                  <span class="text-xs sm:text-sm font-bold text-ink">${escapeHtml(c.author)}</span>
+                  <span class="text-[10px] px-2 py-0.5 rounded-full bg-pink-50 border accent-border font-semibold text-gray-600">${escapeHtml(c.badge || 'Zuschauerin')}</span>
+                  <span class="text-[10px] text-gray-400">· Fiktiver Kommentar</span>
+                </div>
+                ${showVideoContext ? `<button type="button" onclick="openVideoDetail('${c.videoId}')" class="text-[11px] accent-text hover:underline text-left line-clamp-1">Zu: ${escapeHtml(c.videoTitle)}</button>` : ''}
+              </div>
+            </div>
+
+            <div class="flex items-center gap-1">
+              <button type="button" onclick="toggleHeartComment('${c.id}')" title="Als Emmy herzen" class="p-1.5 rounded-xl hover:bg-pink-50 transition ${c.heartedByCreator ? 'text-rose-600 bg-rose-50' : 'text-gray-400'}">
+                <i data-lucide="heart" class="w-4 h-4 ${c.heartedByCreator ? 'fill-current' : ''}"></i>
+              </button>
+              <button type="button" onclick="deleteComment('${c.id}')" title="Kommentar löschen" class="p-1.5 rounded-xl hover:bg-rose-50 text-gray-400 hover:text-rose-600 transition">
+                <i data-lucide="trash-2" class="w-4 h-4"></i>
+              </button>
+            </div>
+          </div>
+
+          <p class="text-xs sm:text-sm text-gray-800 leading-relaxed pl-11">${escapeHtml(c.text)}</p>
+
+          <!-- Creator Reply Display or Reply Input -->
+          <div class="pl-11">
+            ${c.creatorReply ? `
+              <div class="p-2.5 rounded-xl accent-soft-bg/70 border accent-border text-xs space-y-0.5">
+                <span class="font-bold accent-text">${escapeHtml(appState.settings.channelName)} · Creator-Antwort</span>
+                <p class="text-ink">${escapeHtml(c.creatorReply)}</p>
+              </div>
+            ` : `
+              <form onsubmit="submitCreatorReply(event, '${c.id}')" class="flex gap-2">
+                <input type="text" id="replyInput_${c.id}" placeholder="Als ${escapeHtml(appState.settings.channelName)} antworten..." class="flex-1 px-3 py-1.5 rounded-xl bg-pink-50/40 border accent-border text-xs focus:outline-none focus:ring-1 focus:ring-pink-300" />
+                <button type="submit" class="px-3 py-1.5 rounded-xl accent-soft-bg hover:bg-pink-200 accent-text text-xs font-semibold transition">
+                  Antworten
+                </button>
+              </form>
+            `}
+          </div>
+        </div>
+      `;
+    }
+
+    // ==================== WISHES & IDEAS RENDERING ====================
+    function renderWishesView() {
+      const statusFilter = document.getElementById('wishStatusFilter')?.value || 'all';
+      const container = document.getElementById('wishesListContainer');
+
+      const filtered = appState.wishes.filter(w => statusFilter === 'all' || w.status === statusFilter);
+
+      if (filtered.length === 0) {
+        container.innerHTML = `<div class="studio-card p-6 text-center text-xs text-gray-500">Keine Video-Wünsche in dieser Kategorie.</div>`;
+      } else {
+        container.innerHTML = filtered.map(w => {
+          const statusBadges = {
+            open: '<span class="px-2.5 py-0.5 rounded-full bg-amber-50 text-amber-700 border border-amber-200 text-[11px] font-semibold">Offener Wunsch</span>',
+            planned: '<span class="px-2.5 py-0.5 rounded-full accent-soft-bg accent-text text-[11px] font-semibold">Geplant ✨</span>',
+            done: '<span class="px-2.5 py-0.5 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200 text-[11px] font-semibold">Umgesetzt ✓</span>',
+            rejected: '<span class="px-2.5 py-0.5 rounded-full bg-gray-100 text-gray-500 text-[11px] font-semibold">Abgelehnt</span>'
+          };
+
+          const safeTextForUpload = w.text.replace(/'/g, "\\'");
+
+          return `
+            <div class="studio-card p-4 sm:p-5 space-y-3">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <div class="flex items-center gap-2">
+                  <span class="text-xs font-bold text-ink">${escapeHtml(w.author)}</span>
+                  <span class="text-[11px] px-2 py-0.5 rounded-md bg-pink-50 border accent-border font-semibold text-gray-600">${w.category}</span>
+                </div>
+                <div class="flex items-center gap-2">
+                  <span class="text-xs font-bold accent-text flex items-center gap-1">
+                    <i data-lucide="flame" class="w-3.5 h-3.5"></i> ${w.votes} Zuschauer
+                  </span>
+                  ${statusBadges[w.status] || ''}
+                </div>
+              </div>
+
+              <p class="text-sm font-semibold text-ink">„${escapeHtml(w.text)}“</p>
+
+              <div class="flex flex-wrap items-center gap-2 pt-1">
+                <button type="button" onclick="openUploadModal('${safeTextForUpload}', '${w.category}')" class="px-3 py-1.5 rounded-xl accent-bg text-white text-xs font-semibold flex items-center gap-1.5 shadow-xs transition">
+                  <i data-lucide="video" class="w-3.5 h-3.5"></i>
+                  <span>Jetzt umsetzen & hochladen</span>
+                </button>
+                ${w.status !== 'planned' ? `
+                  <button type="button" onclick="updateWishStatus('${w.id}', 'planned')" class="px-3 py-1.5 rounded-xl accent-soft-bg accent-text text-xs font-semibold transition">
+                    Planen ✨
+                  </button>
+                ` : ''}
+                ${w.status !== 'done' ? `
+                  <button type="button" onclick="updateWishStatus('${w.id}', 'done')" class="px-3 py-1.5 rounded-xl bg-emerald-50 text-emerald-700 text-xs font-semibold transition">
+                    Erledigt ✓
+                  </button>
+                ` : ''}
+                ${w.status !== 'rejected' ? `
+                  <button type="button" onclick="updateWishStatus('${w.id}', 'rejected')" class="px-2.5 py-1.5 rounded-xl text-gray-400 hover:text-rose-600 text-xs font-semibold transition">
+                    Ablehnen
+                  </button>
+                ` : ''}
+              </div>
+            </div>
+          `;
+        }).join('');
+      }
+
+      // Render Emmy's Ideas Notebook
+      const ideasEl = document.getElementById('creatorIdeasList');
+      if (appState.ideas.length === 0) {
+        ideasEl.innerHTML = `<p class="text-xs text-gray-500 text-center py-4">Notiere oben deine eigenen Video-Ideen ✨</p>`;
+      } else {
+        ideasEl.innerHTML = appState.ideas.map(idea => `
+          <div class="studio-card p-3.5 flex items-center justify-between gap-2.5 ${idea.done ? 'opacity-65' : ''}">
+            <button type="button" onclick="toggleIdeaDone('${idea.id}')" class="flex items-center gap-2.5 text-left flex-1 min-w-0">
+              <span class="w-5 h-5 rounded-lg border accent-border flex items-center justify-center shrink-0 ${idea.done ? 'accent-bg text-white' : 'bg-pink-50/40'}">
+                ${idea.done ? '<i data-lucide="check" class="w-3.5 h-3.5"></i>' : ''}
+              </span>
+              <div class="min-w-0">
+                <p class="text-xs font-semibold text-ink truncate ${idea.done ? 'line-through' : ''}">${escapeHtml(idea.title)}</p>
+                <span class="text-[10px] accent-text font-semibold">${idea.category}</span>
+              </div>
+            </button>
+            <button type="button" onclick="deleteCreatorIdea('${idea.id}')" class="p-1.5 text-gray-400 hover:text-rose-600">
+              <i data-lucide="x" class="w-4 h-4"></i>
+            </button>
+          </div>
+        `).join('');
+      }
+
+      lucide.createIcons();
+    }
+
+    // ==================== ANALYTICS RENDERING ====================
+    function renderAnalyticsView() {
+      const totalViews = getTotalViews();
+      const totalLikes = getTotalLikes();
+      const count = appState.videos.length;
+
+      const avgViews = count > 0 ? Math.round(totalViews / count) : 0;
+      const engRate = totalViews > 0 ? ((totalLikes / totalViews) * 100).toFixed(1) : '0.0';
+
+      document.getElementById('statAvgViews').textContent = avgViews.toLocaleString('de-DE');
+      document.getElementById('statEngagementRate').textContent = `${engRate} %`;
+
+      // Top Category calculation
+      const catTotals = {};
+      for (const v of appState.videos) {
+        catTotals[v.category] = (catTotals[v.category] || 0) + v.views;
+      }
+      const topCat = Object.entries(catTotals).sort((a, b) => b[1] - a[1])[0];
+      document.getElementById('statTopCategory').textContent = topCat ? topCat[0] : '–';
+
+      // Subscribers chart
+      renderSvgLineChart('analyticsSubsChart', 'subs');
+
+      // Platform comparison
+      const platformCompEl = document.getElementById('platformComparisonContainer');
+      const platforms = ['YouTube', 'TikTok', 'Beide'];
+      const maxPlatformViews = Math.max(
+        1,
+        ...platforms.map(p => appState.videos.filter(v => v.platform === p).reduce((s, v) => s + v.views, 0))
+      );
+
+      platformCompEl.innerHTML = platforms.map(p => {
+        const pVids = appState.videos.filter(v => v.platform === p);
+        const pViews = pVids.reduce((s, v) => s + v.views, 0);
+        const pct = Math.round((pViews / maxPlatformViews) * 100);
+        const label = p === 'Beide' ? 'YouTube & TikTok (Beide)' : p;
+        return `
+          <div class="space-y-1.5">
+            <div class="flex justify-between text-xs font-semibold">
+              <span class="text-ink">${label} (${pVids.length} Videos)</span>
+              <span class="accent-text">${pViews.toLocaleString('de-DE')} Aufrufe</span>
+            </div>
+            <div class="w-full h-3 bg-pink-50 rounded-full overflow-hidden border accent-border">
+              <div class="h-full accent-bg rounded-full transition-all duration-500" style="width: ${pct}%"></div>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      // Video comparison bars
+      const compBarsEl = document.getElementById('videoComparisonBars');
+      if (appState.videos.length === 0) {
+        compBarsEl.innerHTML = `<p class="text-xs text-gray-500 py-4 text-center">Lade Videos hoch, um sie hier miteinander zu vergleichen.</p>`;
+      } else {
+        const sortedByViews = [...appState.videos].sort((a, b) => b.views - a.views);
+        const topViewCount = Math.max(1, sortedByViews[0].views);
+
+        compBarsEl.innerHTML = sortedByViews.map((v, idx) => {
+          const pct = Math.max(6, Math.round((v.views / topViewCount) * 100));
+          return `
+            <div onclick="openVideoDetail('${v.id}')" class="cursor-pointer group space-y-1.5">
+              <div class="flex items-center justify-between gap-2 text-xs">
+                <span class="font-bold text-ink truncate group-hover:text-pink-600 transition">
+                  #${idx + 1} · ${escapeHtml(v.title)}
+                </span>
+                <span class="shrink-0 font-semibold text-gray-600">
+                  ${v.views.toLocaleString('de-DE')} Aufrufe · ${v.likes.toLocaleString('de-DE')} Likes
+                </span>
+              </div>
+              <div class="w-full h-3 bg-pink-50 rounded-full overflow-hidden border accent-border">
+                <div class="h-full accent-bg rounded-full transition-all duration-500" style="width: ${pct}%"></div>
+              </div>
+            </div>
+          `;
+        }).join('');
+      }
+    }
+
+    // ==================== MILESTONES & SETTINGS RENDERING ====================
+    function renderStudioMilestonesAndSettings() {
+      const totalViews = getTotalViews();
+      const totalSubs = appState.settings.subscribers;
+      const vidCount = appState.videos.length;
+      const commentCount = appState.comments.length;
+      const multiPlatform = appState.videos.some(v => v.platform === 'Beide');
+
+      const milestones = [
+        {
+          title: 'Erster Studio-Upload',
+          desc: 'Lade dein allererstes Video hoch',
+          icon: '🎬',
+          unlocked: vidCount >= 1,
+          progress: `${Math.min(vidCount, 1)} / 1 Video`
+        },
+        {
+          title: '150 Abonnenten Club',
+          desc: 'Erreiche 150 simulierte Follower',
+          icon: '🌸',
+          unlocked: totalSubs >= 150,
+          progress: `${Math.min(totalSubs, 150)} / 150 Abos`
+        },
+        {
+          title: '1.000 Aufrufe geknackt',
+          desc: 'Sammle insgesamt 1.000 Videoaufrufe',
+          icon: '✨',
+          unlocked: totalViews >= 1000,
+          progress: `${Math.min(totalViews, 1000).toLocaleString('de-DE')} / 1.000`
+        },
+        {
+          title: 'Community-Liebling',
+          desc: 'Erhalte 15 Kommentare von Zuschauern',
+          icon: '💕',
+          unlocked: commentCount >= 15,
+          progress: `${Math.min(commentCount, 15)} / 15 Kommentare`
+        },
+        {
+          title: 'Multi-Plattform Creator',
+          desc: 'Teile ein Video auf YouTube & TikTok',
+          icon: '🚀',
+          unlocked: multiPlatform,
+          progress: multiPlatform ? 'Erreicht!' : 'Noch offen'
+        },
+        {
+          title: '5.000 Aufrufe Star',
+          desc: 'Werde zum gefeierten Creator-Star',
+          icon: '👑',
+          unlocked: totalViews >= 5000,
+          progress: `${Math.min(totalViews, 5000).toLocaleString('de-DE')} / 5.000`
+        }
+      ];
+
+      const unlockedTotal = milestones.filter(m => m.unlocked).length;
+      document.getElementById('milestonesUnlockedCount').textContent = `${unlockedTotal} / ${milestones.length} freigeschaltet`;
+
+      const grid = document.getElementById('milestonesGrid');
+      grid.innerHTML = milestones.map(m => `
+        <div class="p-4 rounded-2xl border ${m.unlocked ? 'accent-border bg-gradient-to-br from-white to-pink-50/90 shadow-xs' : 'border-gray-200 bg-gray-50/60 opacity-70'} flex items-start gap-3">
+          <div class="w-11 h-11 rounded-2xl ${m.unlocked ? 'accent-soft-bg' : 'bg-gray-200/70'} flex items-center justify-center text-xl shrink-0">
+            ${m.icon}
+          </div>
+          <div class="min-w-0 flex-1">
+            <div class="flex items-center justify-between gap-1">
+              <h4 class="font-bold text-xs sm:text-sm text-ink truncate">${m.title}</h4>
+              ${m.unlocked ? '<span class="text-[10px] font-bold text-emerald-600 bg-emerald-50 px-2 py-0.5 rounded-full">✓</span>' : ''}
+            </div>
+            <p class="text-[11px] text-gray-500 mt-0.5">${m.desc}</p>
+            <p class="text-[11px] font-semibold accent-text mt-1.5">${m.progress}</p>
+          </div>
+        </div>
+      `).join('');
+
+      // Populate Settings Fields
+      document.getElementById('settingChannelName').value = appState.settings.channelName || 'Emmy🌟';
+      document.getElementById('settingChannelBio').value = appState.settings.channelBio || '';
+      document.getElementById('settingPinInput').value = appState.settings.pin || '';
+      document.getElementById('pinStatusHelper').textContent =
+        appState.settings.pin && appState.settings.pin.length === 4
+          ? 'Aktuell: Studio-PIN ist aktiv 🔒'
+          : 'Aktuell: Kein PIN aktiv (Studio öffnet direkt).';
+    }
+
+    // ==================== UI HELPERS (TOASTS, CONFIRM, FORMATTERS) ====================
+    function showToast(message, type = 'success') {
+      const container = document.getElementById('toastContainer');
+      const toast = document.createElement('div');
+      const styles = {
+        success: 'bg-white border-pink-300 text-ink',
+        error: 'bg-rose-50 border-rose-300 text-rose-900',
+        info: 'bg-white border-purple-200 text-ink'
+      };
+      const icons = {
+        success: '✨',
+        error: '⚠️',
+        info: '💕'
+      };
+
+      toast.className = `pointer-events-auto p-3.5 rounded-2xl border shadow-soft flex items-center gap-2.5 text-xs sm:text-sm font-medium animate-view ${styles[type] || styles.success}`;
+      toast.innerHTML = `
+        <span class="text-base shrink-0">${icons[type] || '✨'}</span>
+        <span class="flex-1 leading-snug">${escapeHtml(message)}</span>
+      `;
+      container.appendChild(toast);
+
+      setTimeout(() => {
+        toast.style.opacity = '0';
+        toast.style.transition = 'opacity 0.25s ease';
+        setTimeout(() => toast.remove(), 260);
+      }, 3600);
+    }
+
+    function flashSavedIndicator() {
+      const badge = document.getElementById('saveStatusBadge');
+      if (!badge) return;
+      badge.classList.add('scale-105');
+      setTimeout(() => badge.classList.remove('scale-105'), 300);
+    }
+
+    function openConfirmModal(title, message, onConfirm) {
+      document.getElementById('confirmModalTitle').textContent = title;
+      document.getElementById('confirmModalMessage').textContent = message;
+      confirmCallback = onConfirm;
+
+      const btn = document.getElementById('confirmModalActionBtn');
+      btn.onclick = async () => {
+        closeConfirmModal();
+        if (confirmCallback) await confirmCallback();
+      };
+
+      const modal = document.getElementById('confirmModal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeConfirmModal() {
+      const modal = document.getElementById('confirmModal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function formatDate(ts) {
+      return new Date(ts).toLocaleDateString('de-DE', {
+        day: '2-digit',
+        month: '2-digit',
+        year: 'numeric'
+      });
+    }
+
+    function escapeHtml(str) {
+      if (!str) return '';
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#039;');
+    }
+
+    // ==================== APP STARTUP ====================
+    window.addEventListener('DOMContentLoaded', async () => {
+      lucide.createIcons();
+      switchTab('dashboard');
+      await initIndexedDB();
+      await loadAllStudioData();
+    });
+  </script>
+</body>
+</html> 
